@@ -1,0 +1,557 @@
+// ===================================================================
+//  MamiuGPT — Lógica de la app
+// ===================================================================
+(function () {
+  const { PREGUNTAS, construirPromptMaestro } = window.MAMIU_PROMPT;
+  const API = window.MAMIU_API;
+  const $ = (id) => document.getElementById(id);
+
+  const STORE_KEY = "mamiu.sessions";
+  const ACTIVE_KEY = "mamiu.active";
+
+  // ---------------------------------------------------------------
+  //  Estado
+  // ---------------------------------------------------------------
+  let sessions = loadSessions();
+  let activeId = localStorage.getItem(ACTIVE_KEY);
+  let controller = null; // AbortController del streaming actual
+  let streaming = false;
+
+  function loadSessions() {
+    try { return JSON.parse(localStorage.getItem(STORE_KEY) || "[]"); }
+    catch { return []; }
+  }
+  function saveSessions() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify(sessions)); }
+    catch (e) { toast("No se pudo guardar (¿almacenamiento lleno?)"); }
+  }
+  function setActive(id) {
+    activeId = id;
+    if (id) localStorage.setItem(ACTIVE_KEY, id);
+    else localStorage.removeItem(ACTIVE_KEY);
+  }
+  const getSession = (id) => sessions.find((s) => s.id === id);
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+
+  // ---------------------------------------------------------------
+  //  Vistas
+  // ---------------------------------------------------------------
+  function showView(name) {
+    $("welcomeView").classList.toggle("hidden", name !== "welcome");
+    $("formView").classList.toggle("hidden", name !== "form");
+    $("chatView").classList.toggle("hidden", name !== "chat");
+    $("composerWrap").classList.toggle("hidden", name !== "chat");
+    if (name !== "chat") $("topbarTitle").textContent = name === "form" ? "Nueva dinámica" : "MamiuGPT";
+  }
+
+  // ---------------------------------------------------------------
+  //  Sidebar
+  // ---------------------------------------------------------------
+  function renderSidebar() {
+    const list = $("sessionList");
+    list.innerHTML = "";
+    if (!sessions.length) {
+      list.innerHTML = '<div class="sessions-empty">Aún no hay dinámicas. ¡Crea la primera! 🎉</div>';
+      return;
+    }
+    const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
+    for (const s of sorted) {
+      const el = document.createElement("div");
+      el.className = "session" + (s.id === activeId ? " active" : "");
+      el.dataset.id = s.id;
+      el.innerHTML = `
+        <span class="s-title"></span>
+        <span class="s-actions">
+          <button data-act="rename" title="Renombrar">✏️</button>
+          <button data-act="delete" title="Borrar">🗑</button>
+        </span>`;
+      el.querySelector(".s-title").textContent = s.title;
+      el.addEventListener("click", (e) => {
+        const act = e.target.closest("button")?.dataset.act;
+        if (act === "delete") return deleteSession(s.id);
+        if (act === "rename") return startRename(el, s);
+        if (e.target.tagName === "INPUT") return;
+        openSession(s.id);
+      });
+      list.appendChild(el);
+    }
+  }
+
+  function startRename(el, s) {
+    const titleEl = el.querySelector(".s-title");
+    const input = document.createElement("input");
+    input.className = "rename";
+    input.value = s.title;
+    titleEl.replaceWith(input);
+    el.querySelector(".s-actions").style.display = "none";
+    input.focus();
+    input.select();
+    let done = false;
+    const finish = (save) => {
+      if (done) return;
+      done = true;
+      if (save && input.value.trim()) {
+        s.title = input.value.trim().slice(0, 80);
+        saveSessions();
+        if (s.id === activeId) $("topbarTitle").textContent = s.title;
+      }
+      renderSidebar();
+    };
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") finish(true);
+      if (e.key === "Escape") finish(false);
+    });
+    input.addEventListener("blur", () => finish(true));
+  }
+
+  function deleteSession(id) {
+    const s = getSession(id);
+    if (!s || !confirm(`¿Borrar "${s.title}"?`)) return;
+    if (id === activeId && streaming) stopStreaming();
+    sessions = sessions.filter((x) => x.id !== id);
+    saveSessions();
+    if (id === activeId) {
+      setActive(null);
+      showView("welcome");
+    }
+    renderSidebar();
+  }
+
+  function openSidebar() { $("sidebar").classList.add("open"); $("backdrop").classList.add("show"); }
+  function closeSidebar() { $("sidebar").classList.remove("open"); $("backdrop").classList.remove("show"); }
+
+  // ---------------------------------------------------------------
+  //  Formulario "Crear Nueva Dinámica"
+  // ---------------------------------------------------------------
+  function buildForm() {
+    const wrap = $("questions");
+    wrap.innerHTML = "";
+    PREGUNTAS.forEach((p, idx) => {
+      const q = document.createElement("div");
+      q.className = "q";
+      const inputId = `q_${p.id}`;
+      q.innerHTML = `
+        <label for="${inputId}"><span class="q-num">${idx + 1}.</span><span class="q-text"></span></label>
+        ${p.textarea ? `<textarea id="${inputId}" name="${p.id}"></textarea>` : `<input id="${inputId}" name="${p.id}" type="text" />`}
+        <div class="chips"></div>`;
+      q.querySelector(".q-text").textContent = p.label;
+      const field = q.querySelector(p.textarea ? "textarea" : "input");
+      field.placeholder = p.placeholder || "";
+
+      const chipsEl = q.querySelector(".chips");
+      for (const sug of p.suggestions || []) {
+        const c = document.createElement("button");
+        c.type = "button";
+        c.className = "chip";
+        c.textContent = sug;
+        c.addEventListener("click", () => toggleChip(field, sug, p.multi));
+        chipsEl.appendChild(c);
+      }
+      field.addEventListener("input", () => syncChips(q, field, p.multi));
+      wrap.appendChild(q);
+    });
+  }
+
+  const SEP = ", ";
+  function splitValues(v) { return v.split(/\s*,\s*/).map((x) => x.trim()).filter(Boolean); }
+
+  function toggleChip(field, value, multi) {
+    if (!multi) {
+      field.value = field.value.trim() === value ? "" : value;
+    } else {
+      const parts = splitValues(field.value);
+      const i = parts.findIndex((x) => x.toLowerCase() === value.toLowerCase());
+      if (i >= 0) parts.splice(i, 1);
+      else parts.push(value);
+      field.value = parts.join(SEP);
+    }
+    field.dispatchEvent(new Event("input"));
+    field.focus();
+  }
+
+  function syncChips(q, field, multi) {
+    const v = field.value.trim().toLowerCase();
+    const parts = multi ? splitValues(v) : [v];
+    q.querySelectorAll(".chip").forEach((c) => {
+      c.classList.toggle("on", parts.includes(c.textContent.toLowerCase()));
+    });
+  }
+
+  function openForm() {
+    if (streaming) stopStreaming();
+    $("dynForm").reset();
+    document.querySelectorAll(".chip.on").forEach((c) => c.classList.remove("on"));
+    setActive(null);
+    renderSidebar();
+    showView("form");
+    closeSidebar();
+    $("formView").scrollTop = 0;
+    setTimeout(() => $(`q_${PREGUNTAS[0].id}`)?.focus(), 50);
+  }
+
+  function submitForm(e) {
+    e.preventDefault();
+    const respuestas = {};
+    for (const p of PREGUNTAS) respuestas[p.id] = ($(`q_${p.id}`).value || "").trim();
+
+    const filled = Object.values(respuestas).filter(Boolean).length;
+    if (!filled) {
+      toast("Contesta al menos una pregunta 🙂");
+      return;
+    }
+
+    const prompt = construirPromptMaestro(respuestas);
+    const session = {
+      id: uid(),
+      title: makeTitle(respuestas),
+      createdAt: Date.now(),
+      updatedAt: Date.now(),
+      answers: respuestas,
+      messages: [{ role: "user", content: prompt, master: true }],
+    };
+    sessions.push(session);
+    saveSessions();
+    openSession(session.id);
+    generate();
+  }
+
+  function makeTitle(r) {
+    const occ = r.ocasion ? r.ocasion : "Dinámica";
+    const exp = r.experiencia ? " · " + splitValues(r.experiencia)[0] : "";
+    return (occ + exp).slice(0, 60);
+  }
+
+  // ---------------------------------------------------------------
+  //  Chat
+  // ---------------------------------------------------------------
+  function openSession(id) {
+    const s = getSession(id);
+    if (!s) return;
+    if (streaming && id !== activeId) stopStreaming();
+    setActive(id);
+    renderSidebar();
+    showView("chat");
+    $("topbarTitle").textContent = s.title;
+    renderMessages();
+    closeSidebar();
+    scrollToBottom(true);
+    if (window.innerWidth > 820) $("input").focus();
+  }
+
+  function renderMessages() {
+    const s = getSession(activeId);
+    const box = $("messages");
+    box.innerHTML = "";
+    if (!s) return;
+    s.messages.forEach((m, i) => box.appendChild(messageEl(s, m, i)));
+    markLast();
+  }
+
+  function messageEl(s, m, i) {
+    if (m.master) return briefEl(s, m);
+
+    const el = document.createElement("div");
+    el.className = `msg ${m.role === "user" ? "user" : "assistant"}`;
+    el.dataset.index = i;
+    el.innerHTML = `<div class="avatar">💜</div><div class="body"></div>`;
+    const body = el.querySelector(".body");
+
+    if (m.role === "user") {
+      body.textContent = m.content;
+    } else {
+      const md = document.createElement("div");
+      md.className = "md" + (m.error ? " error" : "");
+      md.innerHTML = window.renderMarkdown(m.content || "");
+      body.appendChild(md);
+      body.appendChild(actionsEl(i, m));
+    }
+    return el;
+  }
+
+  function briefEl(s, m) {
+    const el = document.createElement("div");
+    el.className = "brief";
+    const a = s.answers || {};
+    const items = PREGUNTAS.filter((p) => a[p.id])
+      .map((p) => `<div class="brief-item"><small>${escapeHtml(p.promptLabel)}</small><span>${escapeHtml(a[p.id])}</span></div>`)
+      .join("");
+    el.innerHTML = `
+      <h3>🎉 Nueva dinámica</h3>
+      <div class="brief-grid">${items}</div>
+      <details><summary>Ver Prompt Maestro</summary><pre></pre></details>`;
+    el.querySelector("pre").textContent = m.content;
+    return el;
+  }
+
+  function actionsEl(i, m) {
+    const wrap = document.createElement("div");
+    wrap.className = "msg-actions";
+    if (!m.error) {
+      const copy = document.createElement("button");
+      copy.textContent = "📋 Copiar";
+      copy.addEventListener("click", () => copyText(m.content));
+      wrap.appendChild(copy);
+    }
+    const regen = document.createElement("button");
+    regen.textContent = m.error ? "🔄 Reintentar" : "🔄 Regenerar";
+    regen.className = "regen";
+    regen.addEventListener("click", () => regenerate(i));
+    wrap.appendChild(regen);
+    return wrap;
+  }
+
+  function markLast() {
+    const msgs = $("messages").querySelectorAll(".msg");
+    msgs.forEach((m) => m.classList.remove("last"));
+    const last = msgs[msgs.length - 1];
+    if (last) last.classList.add("last");
+    // Solo el último mensaje del asistente puede regenerarse
+    $("messages").querySelectorAll(".msg.assistant").forEach((m) => {
+      const btn = m.querySelector(".regen");
+      if (btn) btn.style.display = m === last ? "" : "none";
+    });
+  }
+
+  function sendMessage(e) {
+    e && e.preventDefault();
+    if (streaming) return;
+    const input = $("input");
+    const text = input.value.trim();
+    if (!text) return;
+    const s = getSession(activeId);
+    if (!s) return;
+
+    // Si el último mensaje fue un error, lo quitamos
+    const last = s.messages[s.messages.length - 1];
+    if (last && last.error) s.messages.pop();
+
+    s.messages.push({ role: "user", content: text });
+    s.updatedAt = Date.now();
+    saveSessions();
+    input.value = "";
+    autoResize();
+    renderMessages();
+    renderSidebar();
+    generate();
+  }
+
+  function regenerate(index) {
+    if (streaming) return;
+    const s = getSession(activeId);
+    if (!s) return;
+    s.messages = s.messages.slice(0, index);
+    saveSessions();
+    renderMessages();
+    generate();
+  }
+
+  async function generate() {
+    const s = getSession(activeId);
+    if (!s) return;
+
+    const history = s.messages
+      .filter((m) => !m.error)
+      .map((m) => ({ role: m.role, content: m.content }));
+
+    const msg = { role: "assistant", content: "" };
+    s.messages.push(msg);
+    const index = s.messages.length - 1;
+    const el = messageEl(s, msg, index);
+    const md = el.querySelector(".md");
+    el.querySelector(".msg-actions").style.visibility = "hidden";
+    md.classList.add("typing");
+    $("messages").appendChild(el);
+    markLast();
+    scrollToBottom(true);
+
+    setStreaming(true);
+    controller = new AbortController();
+    const sessionId = s.id;
+    let pending = false;
+
+    try {
+      await API.streamChat(
+        history,
+        (chunk) => {
+          msg.content += chunk;
+          if (!pending) {
+            pending = true;
+            requestAnimationFrame(() => {
+              pending = false;
+              if (activeId !== sessionId) return;
+              const nearBottom = isNearBottom();
+              md.innerHTML = window.renderMarkdown(msg.content);
+              if (nearBottom) scrollToBottom();
+            });
+          }
+        },
+        controller.signal
+      );
+    } catch (err) {
+      if (err.name !== "AbortError") {
+        console.error(err);
+        if (!msg.content) {
+          msg.error = true;
+          msg.content = "⚠️ " + (err.userMessage || "No se pudo conectar. Revisa tu internet e intenta de nuevo.");
+        } else {
+          msg.content += "\n\n_(La respuesta se interrumpió.)_";
+        }
+      }
+    } finally {
+      setStreaming(false);
+      controller = null;
+      if (!msg.content) {
+        // Se detuvo antes de recibir nada: quitamos el mensaje vacío
+        const sess = getSession(sessionId);
+        if (sess) sess.messages = sess.messages.filter((m) => m !== msg);
+      }
+      const sess = getSession(sessionId);
+      if (sess) {
+        sess.updatedAt = Date.now();
+        saveSessions();
+      }
+      if (activeId === sessionId) {
+        renderMessages();
+        if (isNearBottom(200)) scrollToBottom();
+      }
+      renderSidebar();
+    }
+  }
+
+  function setStreaming(on) {
+    streaming = on;
+    $("sendBtn").classList.toggle("hidden", on);
+    $("stopBtn").classList.toggle("hidden", !on);
+  }
+  function stopStreaming() {
+    if (controller) controller.abort();
+  }
+
+  // ---------------------------------------------------------------
+  //  Utilidades
+  // ---------------------------------------------------------------
+  function scrollToBottom(force) {
+    const v = $("chatView");
+    if (force || isNearBottom()) v.scrollTop = v.scrollHeight;
+  }
+  function isNearBottom(px = 120) {
+    const v = $("chatView");
+    return v.scrollHeight - v.scrollTop - v.clientHeight < px;
+  }
+  function autoResize() {
+    const t = $("input");
+    t.style.height = "auto";
+    t.style.height = Math.min(t.scrollHeight, 200) + "px";
+  }
+  function escapeHtml(s) {
+    const d = document.createElement("div");
+    d.textContent = s;
+    return d.innerHTML;
+  }
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      toast("Copiado ✅");
+    } catch {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      ta.remove();
+      toast("Copiado ✅");
+    }
+  }
+  let toastTimer;
+  function toast(text) {
+    const t = $("toast");
+    t.textContent = text;
+    t.classList.remove("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => t.classList.add("hidden"), 2200);
+  }
+
+  // ---------------------------------------------------------------
+  //  Configuración
+  // ---------------------------------------------------------------
+  function openSettings() {
+    const s = API.getSettings();
+    $("apiKeyInput").value = s.apiKey || "";
+    $("modelInput").value = s.model || "";
+    $("modelInput").placeholder = window.MAMIU_CONFIG.MODEL;
+    updateConnStatus();
+    $("settingsModal").classList.remove("hidden");
+    closeSidebar();
+  }
+  function closeSettings() { $("settingsModal").classList.add("hidden"); }
+  function saveSettingsForm() {
+    const data = {
+      apiKey: $("apiKeyInput").value.trim(),
+      model: $("modelInput").value.trim(),
+    };
+    localStorage.setItem("mamiu.settings", JSON.stringify(data));
+    closeSettings();
+    toast("Configuración guardada ✅");
+  }
+  function updateConnStatus() {
+    const s = API.getSettings();
+    const el = $("connStatus");
+    if (s.apiKey) el.textContent = "🔑 Conectado con tu API key personal.";
+    else if (window.MAMIU_CONFIG.WORKER_URL) el.textContent = "✅ Conectado al servidor de MamiuGPT.";
+    else el.textContent = "⚠️ Aún no hay servidor configurado. Para probar, pega una API key de OpenRouter.";
+  }
+
+  // ---------------------------------------------------------------
+  //  Eventos
+  // ---------------------------------------------------------------
+  $("newDynamicBtn").addEventListener("click", openForm);
+  $("welcomeNewBtn").addEventListener("click", openForm);
+  $("topNewBtn").addEventListener("click", openForm);
+  $("cancelForm").addEventListener("click", () => {
+    showView("welcome");
+  });
+  $("dynForm").addEventListener("submit", submitForm);
+
+  $("composer").addEventListener("submit", sendMessage);
+  $("input").addEventListener("input", autoResize);
+  $("input").addEventListener("keydown", (e) => {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && window.innerWidth > 820) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+  $("stopBtn").addEventListener("click", stopStreaming);
+
+  $("openSidebar").addEventListener("click", openSidebar);
+  $("closeSidebar").addEventListener("click", closeSidebar);
+  $("backdrop").addEventListener("click", closeSidebar);
+
+  $("settingsBtn").addEventListener("click", openSettings);
+  $("closeSettings").addEventListener("click", closeSettings);
+  $("saveSettings").addEventListener("click", saveSettingsForm);
+  $("settingsModal").addEventListener("click", (e) => {
+    if (e.target.id === "settingsModal") closeSettings();
+  });
+  $("clearAllBtn").addEventListener("click", () => {
+    if (!confirm("¿Borrar TODAS las dinámicas guardadas en este navegador?")) return;
+    stopStreaming();
+    sessions = [];
+    saveSessions();
+    setActive(null);
+    renderSidebar();
+    showView("welcome");
+    closeSettings();
+    toast("Listo, todo borrado 🧹");
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") { closeSettings(); closeSidebar(); }
+  });
+
+  // ---------------------------------------------------------------
+  //  Inicio
+  // ---------------------------------------------------------------
+  buildForm();
+  renderSidebar();
+  if (activeId && getSession(activeId)) openSession(activeId);
+  else showView("welcome");
+})();
