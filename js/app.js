@@ -477,6 +477,7 @@
   function openSettings() {
     const s = API.getSettings();
     $("apiKeyInput").value = s.apiKey || "";
+    setKeyVisible(false);
     loadModels(s.model || "");
     updateConnStatus();
     $("settingsModal").classList.remove("hidden");
@@ -525,6 +526,15 @@
     sel.appendChild(o);
   }
 
+  function setKeyVisible(show) {
+    $("apiKeyInput").type = show ? "text" : "password";
+    $("toggleKey").querySelector(".eye-open").classList.toggle("hidden", show);
+    $("toggleKey").querySelector(".eye-closed").classList.toggle("hidden", !show);
+    const label = show ? "Ocultar API key" : "Mostrar API key";
+    $("toggleKey").setAttribute("aria-label", label);
+    $("toggleKey").title = label;
+  }
+
   function closeSettings() { $("settingsModal").classList.add("hidden"); }
   function saveSettingsForm() {
     const data = {
@@ -570,6 +580,7 @@
 
   $("settingsBtn").addEventListener("click", openSettings);
   $("closeSettings").addEventListener("click", closeSettings);
+  $("toggleKey").addEventListener("click", () => setKeyVisible($("apiKeyInput").type === "password"));
   $("freeOnly").addEventListener("change", () => loadModels($("modelSelect").value));
   $("saveSettings").addEventListener("click", saveSettingsForm);
   $("settingsModal").addEventListener("click", (e) => {

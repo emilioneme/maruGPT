@@ -366,3 +366,13 @@ input, textarea { font: inherit; color: inherit; }
   .msg .avatar { width: 28px; height: 28px; font-size: 14px; }
   .msg { gap: 10px; }
 }
+
+/* Campo con botón de ojito */
+.input-eye { position: relative; }
+.input-eye input { padding-right: 44px; }
+.eye-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; color: var(--text-muted);
+  padding: 6px; border-radius: 6px; display: grid; place-items: center;
+}
+.eye-btn:hover { color: var(--text); background: var(--bg-elev); }
