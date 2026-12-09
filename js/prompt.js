@@ -4,13 +4,13 @@
 
 // -------------------------------------------------------------------
 //  EJEMPLOS DE DINÁMICAS QUE HEMOS HECHO ANTES
-//  ✏️  Reemplaza estos ejemplos con los tuyos. Uno por elemento.
-//      Puedes escribir tanto detalle como quieras en cada uno.
+//  ✏️  Para agregar más, añade otro elemento a la lista.
 // -------------------------------------------------------------------
 const EJEMPLOS_DINAMICAS = [
-  "EJEMPLO 1 (reemplázame): Intercambio de regalos con dados — cada quien trae un regalo, se tiran dados por turnos y según el número robas, intercambias o te quedas.",
-  "EJEMPLO 2 (reemplázame): Lotería familiar personalizada — las cartas son fotos y anécdotas de la familia en lugar de las figuras clásicas.",
-  "EJEMPLO 3 (reemplázame): Concurso de mímica por equipos de generaciones (abuelos vs. papás vs. nietos) con películas y canciones de cada época.",
+  "NAVIDAD — Secret Santa con regalo secundario: además del regalo normal, cada quien le da a su Secret Santa un regalo extra que puede ser un regalo broma, un meme hecho especialmente para esa persona, solucionarle un problema, o dedicarle una serenata con una canción. Todos tienen que adivinar a quién se lo está regalando.",
+  "GUERRA DE DIABLOS CONTRA SANTOS — Competimos por equipos (diablos vs. santos) con escenarios de improvisación, y unos jueces deciden quién tuvo la mejor actuación. Por ejemplo: se sienta a una persona en una silla que necesita un consejo, y un diablo y un ángel le dan sus opiniones.",
+  "BODAS — Equipo novia contra equipo novio, con todo tipo de actividades competitivas. Los clásicos: quizzes sobre los novios, la bolsa de maíz, quién voltea el vaso más rápido, etc.",
+  "GENDER REVEAL — Competencias deportivas: armamos 6 equipos (3 de hombres y 3 de mujeres) para competir en fútbol y ver quién gana, y al final se dan regalos.",
 ];
 
 // -------------------------------------------------------------------
