@@ -20,10 +20,12 @@ const EJEMPLOS_DINAMICAS = [
 //  - promptLabel: cómo aparece en el Prompt Maestro
 //  - suggestions: chips sugeridos (se pueden combinar y editar a mano)
 //  - multi:     si se pueden elegir varias sugerencias a la vez
+//  - icon:      emoji que se muestra junto a la pregunta
 // -------------------------------------------------------------------
 const PREGUNTAS = [
   {
     id: "personas",
+    icon: "👥",
     label: "¿Cuántas personas van a participar?",
     promptLabel: "Número de personas",
     placeholder: "Ej. 12",
@@ -32,6 +34,7 @@ const PREGUNTAS = [
   },
   {
     id: "ocasion",
+    icon: "🎊",
     label: "¿Cuál es la ocasión?",
     promptLabel: "Ocasión",
     placeholder: "Ej. Navidad",
@@ -40,6 +43,7 @@ const PREGUNTAS = [
   },
   {
     id: "experiencia",
+    icon: "🎭",
     label: "¿Qué tipo de experiencia quieren?",
     promptLabel: "Tipo de experiencia",
     placeholder: "Ej. Caótica y competitiva",
@@ -48,6 +52,7 @@ const PREGUNTAS = [
   },
   {
     id: "edades",
+    icon: "👵",
     label: "¿Cuál es el rango de edades?",
     promptLabel: "Rango de edades",
     placeholder: "Ej. De 5 a 85 años",
@@ -56,6 +61,7 @@ const PREGUNTAS = [
   },
   {
     id: "lugar",
+    icon: "🏡",
     label: "¿Dentro o fuera de casa?",
     promptLabel: "Lugar",
     placeholder: "Ej. Jardín",
@@ -64,6 +70,7 @@ const PREGUNTAS = [
   },
   {
     id: "presupuesto",
+    icon: "💰",
     label: "¿Cuánto presupuesto hay o qué limitaciones tienen?",
     promptLabel: "Presupuesto / limitaciones",
     placeholder: "Ej. Máximo $500 en total, solo con lo que haya en casa…",
@@ -72,6 +79,7 @@ const PREGUNTAS = [
   },
   {
     id: "notas",
+    icon: "📝",
     label: "Notas específicas",
     promptLabel: "Notas específicas",
     placeholder: "Ej. El abuelo no puede estar mucho tiempo de pie, tenemos 30 minutos, presupuesto bajo…",

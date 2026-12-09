@@ -17,11 +17,14 @@ Las sesiones se guardan en el navegador (`localStorage`); cada persona ve las su
 ```
 index.html          Página principal
 css/styles.css      Estilos
+css/pitch.css       Estilos del Shark Tank Pitch
 js/config.js        ⚙️ URL del Worker, modelo, temperatura
 js/prompt.js        ✏️ Prompt Maestro, ejemplos de dinámicas y preguntas
 js/api.js           Conexión con el LLM (streaming)
 js/markdown.js      Renderizador de Markdown
 js/app.js           Lógica de la interfaz
+js/themes.js        🎨 Temas de colores (11 paletas)
+js/pitch.js         🦈 Diapositivas del Shark Tank Pitch
 worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Pages)
 ```
 
@@ -29,6 +32,8 @@ worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Page
 
 - **Ejemplos de dinámicas:** edita `EJEMPLOS_DINAMICAS` en `js/prompt.js`.
 - **Preguntas y sugerencias:** edita `PREGUNTAS` en `js/prompt.js`.
+- **Temas:** edita o agrega paletas en `js/themes.js`.
+- **Pitch:** cambia los textos de las diapositivas en `js/pitch.js`.
 - **Modelo:** cambia `MODEL` en `js/config.js` (y en `ALLOWED_MODELS` del Worker).
 
 ## Probar en tu compu

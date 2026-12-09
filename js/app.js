@@ -32,6 +32,34 @@
   }
   const getSession = (id) => sessions.find((s) => s.id === id);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const THEMES = window.MAMIU_THEMES;
+  const themeEmoji = () => THEMES.current().emoji;
+
+  // Emoji según la ocasión (para la lista y la tarjeta)
+  const OCCASION_EMOJI = [
+    [/navidad|christmas|noche ?buena/i, "🎄"], [/posada/i, "🪅"], [/a[ñn]o nuevo/i, "🎆"],
+    [/halloween|muertos/i, "🎃"], [/boda|wedding|novi/i, "💍"], [/gender|revelaci/i, "👶"],
+    [/baby/i, "🍼"], [/cumple/i, "🎂"], [/madre|mam[aá]/i, "🌷"], [/padre|pap[aá]/i, "👔"],
+    [/graduaci/i, "🎓"], [/aniversario/i, "💞"], [/pascua/i, "🐣"], [/reuni/i, "🏡"],
+  ];
+  function occasionEmoji(text) {
+    for (const [re, e] of OCCASION_EMOJI) if (re.test(text || "")) return e;
+    return "🎉";
+  }
+  function relDate(ts) {
+    const d = new Date(ts), now = new Date();
+    const days = Math.floor((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
+    if (days === 0) return "Hoy";
+    if (days === 1) return "Ayer";
+    if (days < 7) return `Hace ${days} días`;
+    return d.toLocaleDateString("es", { day: "numeric", month: "short" });
+  }
+
+  // Ocasiones rápidas de la pantalla de bienvenida
+  const STARTERS = [
+    ["🎄", "Navidad"], ["🎃", "Halloween"], ["💍", "Boda"], ["👶", "Gender Reveal"],
+    ["🎂", "Cumpleaños"], ["🎆", "Año Nuevo"], ["🪅", "Posada"], ["🏡", "Reunión casual"],
+  ];
 
   // ---------------------------------------------------------------
   //  Vistas
@@ -51,7 +79,7 @@
     const list = $("sessionList");
     list.innerHTML = "";
     if (!sessions.length) {
-      list.innerHTML = '<div class="sessions-empty">Aún no hay dinámicas. ¡Crea la primera! 🎉</div>';
+      list.innerHTML = '<div class="sessions-empty"><span>🎈</span>Aún no hay dinámicas.<br/>¡Crea la primera!</div>';
       return;
     }
     const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
@@ -60,12 +88,15 @@
       el.className = "session" + (s.id === activeId ? " active" : "");
       el.dataset.id = s.id;
       el.innerHTML = `
-        <span class="s-title"></span>
+        <span class="s-emoji"></span>
+        <span class="s-text"><span class="s-title"></span><span class="s-date"></span></span>
         <span class="s-actions">
           <button data-act="rename" title="Renombrar">✏️</button>
           <button data-act="delete" title="Borrar">🗑</button>
         </span>`;
       el.querySelector(".s-title").textContent = s.title;
+      el.querySelector(".s-emoji").textContent = occasionEmoji(s.answers?.ocasion || s.title);
+      el.querySelector(".s-date").textContent = relDate(s.updatedAt);
       el.addEventListener("click", (e) => {
         const act = e.target.closest("button")?.dataset.act;
         if (act === "delete") return deleteSession(s.id);
@@ -78,7 +109,7 @@
   }
 
   function startRename(el, s) {
-    const titleEl = el.querySelector(".s-title");
+    const titleEl = el.querySelector(".s-text");
     const input = document.createElement("input");
     input.className = "rename";
     input.value = s.title;
@@ -131,7 +162,7 @@
       q.className = "q";
       const inputId = `q_${p.id}`;
       q.innerHTML = `
-        <label for="${inputId}"><span class="q-num">${idx + 1}.</span><span class="q-text"></span></label>
+        <label for="${inputId}"><span class="q-icon">${p.icon || idx + 1}</span><span class="q-text"></span></label>
         ${p.textarea ? `<textarea id="${inputId}" name="${p.id}"></textarea>` : `<input id="${inputId}" name="${p.id}" type="text" />`}
         <div class="chips"></div>`;
       q.querySelector(".q-text").textContent = p.label;
@@ -147,9 +178,20 @@
         c.addEventListener("click", () => toggleChip(field, sug, p.multi));
         chipsEl.appendChild(c);
       }
-      field.addEventListener("input", () => syncChips(q, field, p.multi));
+      field.addEventListener("input", () => {
+        syncChips(q, field, p.multi);
+        q.classList.toggle("done", !!field.value.trim());
+        updateProgress();
+      });
       wrap.appendChild(q);
     });
+  }
+
+  function updateProgress() {
+    const total = PREGUNTAS.length;
+    const done = PREGUNTAS.filter((p) => ($(`q_${p.id}`)?.value || "").trim()).length;
+    $("progressFill").style.width = `${(done / total) * 100}%`;
+    $("progressText").textContent = `${done} de ${total} contestadas`;
   }
 
   const SEP = ", ";
@@ -177,16 +219,24 @@
     });
   }
 
-  function openForm() {
+  function openForm(prefill) {
     if (streaming) stopStreaming();
     $("dynForm").reset();
     document.querySelectorAll(".chip.on").forEach((c) => c.classList.remove("on"));
+    document.querySelectorAll(".q.done").forEach((q) => q.classList.remove("done"));
+    if (prefill && typeof prefill === "object" && !(prefill instanceof Event)) {
+      for (const [k, v] of Object.entries(prefill)) {
+        const f = $(`q_${k}`);
+        if (f) { f.value = v; f.dispatchEvent(new Event("input")); }
+      }
+    }
+    updateProgress();
     setActive(null);
     renderSidebar();
     showView("form");
     closeSidebar();
     $("formView").scrollTop = 0;
-    setTimeout(() => $(`q_${PREGUNTAS[0].id}`)?.focus(), 50);
+    if (window.innerWidth > 860) setTimeout(() => $(`q_${PREGUNTAS[0].id}`)?.focus(), 50);
   }
 
   function submitForm(e) {
@@ -235,7 +285,7 @@
     renderMessages();
     closeSidebar();
     scrollToBottom(true);
-    if (window.innerWidth > 820) $("input").focus();
+    if (window.innerWidth > 860) $("input").focus();
   }
 
   function renderMessages() {
@@ -253,7 +303,7 @@
     const el = document.createElement("div");
     el.className = `msg ${m.role === "user" ? "user" : "assistant"}`;
     el.dataset.index = i;
-    el.innerHTML = `<div class="avatar">💜</div><div class="body"></div>`;
+    el.innerHTML = `<div class="avatar">${themeEmoji()}</div><div class="body"></div>`;
     const body = el.querySelector(".body");
 
     if (m.role === "user") {
@@ -275,8 +325,10 @@
     const items = PREGUNTAS.filter((p) => a[p.id])
       .map((p) => `<div class="brief-item"><small>${escapeHtml(p.promptLabel)}</small><span>${escapeHtml(a[p.id])}</span></div>`)
       .join("");
+    const em = occasionEmoji(a.ocasion);
     el.innerHTML = `
-      <h3>🎉 Nueva dinámica</h3>
+      <div class="brief-emoji">${em}</div>
+      <h3>${em} ${escapeHtml(a.ocasion ? "Dinámica de " + a.ocasion : "Nueva dinámica")}</h3>
       <div class="brief-grid">${items}</div>
       <details><summary>Ver Prompt Maestro</summary><pre></pre></details>`;
     el.querySelector("pre").textContent = m.content;
@@ -554,11 +606,86 @@
   }
 
   // ---------------------------------------------------------------
+  //  Temas
+  // ---------------------------------------------------------------
+  function openThemes() {
+    renderThemeGrid();
+    $("themeModal").classList.remove("hidden");
+    closeSidebar();
+  }
+  function closeThemes() { $("themeModal").classList.add("hidden"); }
+
+  function renderThemeGrid() {
+    const cur = THEMES.current().id;
+    const grid = $("themeGrid");
+    grid.innerHTML = "";
+    for (const t of THEMES.THEMES) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "theme-card" + (t.id === cur ? " active" : "");
+      b.style.background = t.c.elev;
+      b.style.color = t.c.text;
+      b.style.borderColor = t.id === cur ? t.c.accent : t.c.border;
+      b.innerHTML = `
+        <div class="tc-preview" style="background: radial-gradient(circle at 75% 20%, ${t.c.accent}66, transparent 60%), radial-gradient(circle at 15% 90%, ${t.c.accent3}55, transparent 55%), ${t.c.main}">
+          <span>${t.emoji}</span>
+          <div class="tc-bar"><i style="background:${t.c.accent}"></i><i style="background:${t.c.accent2}"></i><i style="background:${t.c.accent3}"></i></div>
+        </div>
+        <div class="tc-name"><span>${t.name}</span><span class="tc-check" style="background:linear-gradient(135deg, ${t.c.accent}, ${t.c.accent3}); color:${t.c.on}">✓</span></div>`;
+      b.addEventListener("click", () => {
+        THEMES.apply(t.id);
+        renderThemeGrid();
+      });
+      grid.appendChild(b);
+    }
+  }
+
+  function renderStarters() {
+    const wrap = $("starters");
+    wrap.innerHTML = "";
+    for (const [e, name] of STARTERS) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "starter";
+      b.innerHTML = `<span>${e}</span>${name}`;
+      b.addEventListener("click", () => openForm({ ocasion: name }));
+      wrap.appendChild(b);
+    }
+  }
+
+  function renderFloaters() {
+    const wrap = $("floaters");
+    wrap.innerHTML = "";
+    const t = THEMES.current();
+    const n = window.innerWidth < 600 ? 10 : 18;
+    for (let i = 0; i < n; i++) {
+      const f = document.createElement("span");
+      f.className = "floater";
+      f.textContent = t.floaters[i % t.floaters.length];
+      const size = 16 + Math.random() * 26;
+      f.style.left = `${Math.random() * 100}%`;
+      f.style.fontSize = `${size}px`;
+      f.style.animationDuration = `${14 + Math.random() * 16}s`;
+      f.style.animationDelay = `${-Math.random() * 30}s`;
+      f.style.setProperty("--o", (t.dark ? 0.16 : 0.28) + Math.random() * 0.14);
+      f.style.setProperty("--r", `${(Math.random() * 120 - 60).toFixed(0)}deg`);
+      wrap.appendChild(f);
+    }
+  }
+
+  function onThemeChange() {
+    const t = THEMES.current();
+    document.querySelectorAll(".theme-emoji").forEach((el) => (el.textContent = t.emoji));
+    $("themeName").textContent = t.name;
+    document.querySelectorAll(".msg.assistant .avatar").forEach((el) => (el.textContent = t.emoji));
+    renderFloaters();
+  }
+
+  // ---------------------------------------------------------------
   //  Eventos
   // ---------------------------------------------------------------
-  $("newDynamicBtn").addEventListener("click", openForm);
-  $("welcomeNewBtn").addEventListener("click", openForm);
-  $("topNewBtn").addEventListener("click", openForm);
+  $("newDynamicBtn").addEventListener("click", () => openForm());
+  $("welcomeNewBtn").addEventListener("click", () => openForm());
   $("cancelForm").addEventListener("click", () => {
     showView("welcome");
   });
@@ -567,7 +694,7 @@
   $("composer").addEventListener("submit", sendMessage);
   $("input").addEventListener("input", autoResize);
   $("input").addEventListener("keydown", (e) => {
-    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && window.innerWidth > 820) {
+    if (e.key === "Enter" && !e.shiftKey && !e.isComposing && window.innerWidth > 860) {
       e.preventDefault();
       sendMessage();
     }
@@ -598,13 +725,30 @@
     toast("Listo, todo borrado 🧹");
   });
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") { closeSettings(); closeSidebar(); }
+    if (e.key === "Escape" && !window.MAMIU_PITCH.isOpen()) { closeSettings(); closeThemes(); closeSidebar(); }
   });
+  document.querySelectorAll("[data-close]").forEach((b) =>
+    b.addEventListener("click", () => $(b.dataset.close).classList.add("hidden"))
+  );
+
+  // Temas
+  $("themeBtn").addEventListener("click", openThemes);
+  $("themeBtnTop").addEventListener("click", openThemes);
+  $("themeModal").addEventListener("click", (e) => { if (e.target.id === "themeModal") closeThemes(); });
+  document.addEventListener("mamiu:theme", onThemeChange);
+
+  // Shark Tank Pitch
+  window.MAMIU_PITCH.init({ onTry: () => openForm() });
+  ["pitchBtnSide", "pitchBtnTop", "pitchBtnWelcome"].forEach((id) =>
+    $(id).addEventListener("click", () => { closeSidebar(); window.MAMIU_PITCH.open(); })
+  );
 
   // ---------------------------------------------------------------
   //  Inicio
   // ---------------------------------------------------------------
   buildForm();
+  renderStarters();
+  onThemeChange();
   renderSidebar();
   if (activeId && getSession(activeId)) openSession(activeId);
   else showView("welcome");
