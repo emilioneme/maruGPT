@@ -477,17 +477,59 @@
   function openSettings() {
     const s = API.getSettings();
     $("apiKeyInput").value = s.apiKey || "";
-    $("modelInput").value = s.model || "";
-    $("modelInput").placeholder = window.MAMIU_CONFIG.MODEL;
+    loadModels(s.model || "");
     updateConnStatus();
     $("settingsModal").classList.remove("hidden");
     closeSidebar();
   }
+  // Lista de modelos de OpenRouter (pública, no necesita key)
+  let modelsCache = null;
+  async function loadModels(selected) {
+    const sel = $("modelSelect");
+    if (!modelsCache) {
+      sel.innerHTML = '<option value="">Cargando modelos…</option>';
+      try {
+        const res = await fetch("https://openrouter.ai/api/v1/models");
+        const data = await res.json();
+        modelsCache = (data.data || []).map((m) => {
+          const pIn = parseFloat(m.pricing?.prompt || "0");
+          const pOut = parseFloat(m.pricing?.completion || "0");
+          return { id: m.id, name: m.name || m.id, free: pIn === 0 && pOut === 0 && !m.id.startsWith("openrouter/"), pIn, pOut };
+        });
+        modelsCache.sort((a, b) => a.name.localeCompare(b.name));
+      } catch (e) {
+        modelsCache = null;
+        sel.innerHTML = "";
+        addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL})`);
+        if (selected) addOpt(sel, selected, selected);
+        sel.value = selected;
+        $("modelHint").textContent = "No se pudo cargar la lista de modelos. Revisa tu conexión.";
+        return;
+      }
+    }
+    const freeOnly = $("freeOnly").checked;
+    sel.innerHTML = "";
+    addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL})`);
+    const list = modelsCache.filter((m) => !freeOnly || m.free);
+    for (const m of list) {
+      const price = m.free ? "GRATIS" : `$${(m.pIn * 1e6).toFixed(2)} / $${(m.pOut * 1e6).toFixed(2)} por 1M tokens`;
+      addOpt(sel, m.id, `${m.name} — ${price}`);
+    }
+    if (selected && !list.some((m) => m.id === selected)) addOpt(sel, selected, selected);
+    sel.value = selected;
+  }
+  function addOpt(sel, value, text) {
+    const o = document.createElement("option");
+    o.value = value;
+    o.textContent = text;
+    sel.appendChild(o);
+  }
+
   function closeSettings() { $("settingsModal").classList.add("hidden"); }
   function saveSettingsForm() {
     const data = {
       apiKey: $("apiKeyInput").value.trim(),
-      model: $("modelInput").value.trim(),
+      model: $("modelSelect").value,
     };
     localStorage.setItem("mamiu.settings", JSON.stringify(data));
     closeSettings();
@@ -528,6 +570,7 @@
 
   $("settingsBtn").addEventListener("click", openSettings);
   $("closeSettings").addEventListener("click", closeSettings);
+  $("freeOnly").addEventListener("change", () => loadModels($("modelSelect").value));
   $("saveSettings").addEventListener("click", saveSettingsForm);
   $("settingsModal").addEventListener("click", (e) => {
     if (e.target.id === "settingsModal") closeSettings();

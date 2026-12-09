@@ -111,9 +111,10 @@
     const d = detail ? `\n\n> Detalle: ${String(detail).slice(0, 300)}` : "";
     switch (Number(status)) {
       case 401: return "La API key no es válida o fue revocada. 🔑" + d;
-      case 402: return "Se acabaron los créditos de la cuenta de OpenRouter. 💸" + d;
+      case 402: return "La cuenta de OpenRouter no tiene créditos para este modelo. 💸 Abre **⚙️ Configuración** y elige un modelo **GRATIS**, o agrega créditos en OpenRouter." + d;
+      case 400: case 404: return "Ese modelo no existe o no está disponible. Abre **⚙️ Configuración** y elige otro de la lista." + d;
       case 403: return "El servidor rechazó la petición (¿modelo no permitido u origen no autorizado?)." + d;
-      case 429: return "Demasiadas peticiones. Espera un momentito y vuelve a intentar. ⏳" + d;
+      case 429: return "Demasiadas peticiones (los modelos gratis tienen límite diario y a veces están saturados). Espera un momento o elige otro modelo en **⚙️ Configuración**. ⏳" + d;
       case 502: case 503: return "El modelo no está disponible ahorita. Intenta de nuevo en un rato." + d;
       default: return `Ocurrió un error (${status}).` + d;
     }

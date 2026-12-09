@@ -107,8 +107,9 @@
 
       <label class="field">
         <span>Modelo <em>(opcional)</em></span>
-        <input type="text" id="modelInput" placeholder="" autocomplete="off" />
-        <small>Déjalo vacío para usar el modelo por defecto.</small>
+        <select id="modelSelect"><option value="">Cargando modelos…</option></select>
+        <label class="check"><input type="checkbox" id="freeOnly" checked /> Mostrar solo modelos gratis</label>
+        <small id="modelHint">Los modelos <b>gratis</b> funcionan sin créditos (con límite de ~50 mensajes al día). Los de pago muestran el costo por millón de tokens.</small>
       </label>
 
       <div class="danger-zone">
