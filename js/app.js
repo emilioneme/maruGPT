@@ -526,10 +526,24 @@
   // ---------------------------------------------------------------
   //  Configuración
   // ---------------------------------------------------------------
+  function currentMode() {
+    return document.querySelector('input[name="connMode"]:checked')?.value || "default";
+  }
+  function showModeFields() {
+    const mode = currentMode();
+    document.querySelectorAll(".mode-field").forEach((el) => {
+      el.classList.toggle("hidden", !el.dataset.mode.split(" ").includes(mode));
+    });
+  }
   function openSettings() {
     const s = API.getSettings();
+    const cfg = window.MAMIU_CONFIG;
+    document.querySelectorAll('input[name="connMode"]').forEach((r) => (r.checked = r.value === s.mode));
+    $("defaultModeDesc").textContent = `Servidor de MaruEmergencia · ${cfg.MODEL_LABEL || cfg.MODEL}`;
     $("apiKeyInput").value = s.apiKey || "";
+    $("workerUrlInput").value = s.workerUrl || "";
     setKeyVisible(false);
+    showModeFields();
     loadModels(s.model || "");
     updateConnStatus();
     $("settingsModal").classList.remove("hidden");
@@ -553,7 +567,7 @@
       } catch (e) {
         modelsCache = null;
         sel.innerHTML = "";
-        addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL})`);
+        addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL_LABEL || window.MAMIU_CONFIG.MODEL})`);
         if (selected) addOpt(sel, selected, selected);
         sel.value = selected;
         $("modelHint").textContent = "No se pudo cargar la lista de modelos. Revisa tu conexión.";
@@ -562,7 +576,7 @@
     }
     const freeOnly = $("freeOnly").checked;
     sel.innerHTML = "";
-    addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL})`);
+    addOpt(sel, "", `Por defecto (${window.MAMIU_CONFIG.MODEL_LABEL || window.MAMIU_CONFIG.MODEL})`);
     const list = modelsCache.filter((m) => !freeOnly || m.free);
     for (const m of list) {
       const price = m.free ? "GRATIS" : `$${(m.pIn * 1e6).toFixed(2)} / $${(m.pOut * 1e6).toFixed(2)} por 1M tokens`;
@@ -589,10 +603,15 @@
 
   function closeSettings() { $("settingsModal").classList.add("hidden"); }
   function saveSettingsForm() {
+    const mode = currentMode();
     const data = {
+      mode,
       apiKey: $("apiKeyInput").value.trim(),
+      workerUrl: $("workerUrlInput").value.trim(),
       model: $("modelSelect").value,
     };
+    if (mode === "key" && !data.apiKey) { toast("Pega tu API key 🔑"); $("apiKeyInput").focus(); return; }
+    if (mode === "worker" && !/^https?:\/\/\S+$/i.test(data.workerUrl)) { toast("Pon una URL válida (https://…)"); $("workerUrlInput").focus(); return; }
     localStorage.setItem("mamiu.settings", JSON.stringify(data));
     closeSettings();
     toast("Configuración guardada ✅");
@@ -600,9 +619,9 @@
   function updateConnStatus() {
     const s = API.getSettings();
     const el = $("connStatus");
-    if (s.apiKey) el.textContent = "🔑 Conectado con tu API key personal.";
-    else if (window.MAMIU_CONFIG.WORKER_URL) el.textContent = "✅ Conectado al servidor de MaruEmergencia.";
-    else el.textContent = "⚠️ Aún no hay servidor configurado. Para probar, pega una API key de OpenRouter.";
+    if (s.mode === "key") el.textContent = "🔑 Usando tu API key personal (para pruebas).";
+    else if (s.mode === "worker") el.textContent = "🛠️ Usando tu propio Worker (para pruebas).";
+    else el.textContent = "✅ Usando el servidor de MaruEmergencia.";
   }
 
   // ---------------------------------------------------------------
@@ -709,6 +728,7 @@
   $("closeSettings").addEventListener("click", closeSettings);
   $("toggleKey").addEventListener("click", () => setKeyVisible($("apiKeyInput").type === "password"));
   $("freeOnly").addEventListener("change", () => loadModels($("modelSelect").value));
+  document.querySelectorAll('input[name="connMode"]').forEach((r) => r.addEventListener("change", showModeFields));
   $("saveSettings").addEventListener("click", saveSettingsForm);
   $("settingsModal").addEventListener("click", (e) => {
     if (e.target.id === "settingsModal") closeSettings();

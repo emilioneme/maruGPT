@@ -142,8 +142,35 @@
       </div>
       <p class="muted" id="connStatus"></p>
 
-      <label class="field">
-        <span>API key personal de OpenRouter <em>(opcional)</em></span>
+      <div class="field">
+        <span>Conexión</span>
+        <div class="modes">
+          <label class="mode-opt">
+            <input type="radio" name="connMode" value="default" />
+            <span class="mode-ico">⭐</span>
+            <span class="mode-txt"><b>Predeterminada</b><small id="defaultModeDesc">Servidor de MaruEmergencia</small></span>
+          </label>
+          <label class="mode-opt">
+            <input type="radio" name="connMode" value="worker" />
+            <span class="mode-ico">🛠️</span>
+            <span class="mode-txt"><b>Mi propio Worker</b><small>La URL de tu Cloudflare Worker</small></span>
+          </label>
+          <label class="mode-opt">
+            <input type="radio" name="connMode" value="key" />
+            <span class="mode-ico">🔑</span>
+            <span class="mode-txt"><b>Mi API key</b><small>Directo a OpenRouter con el modelo que quieras</small></span>
+          </label>
+        </div>
+      </div>
+
+      <label class="field mode-field" data-mode="worker">
+        <span>URL de tu Worker</span>
+        <input type="text" id="workerUrlInput" placeholder="https://mi-worker.mi-usuario.workers.dev" autocomplete="off" spellcheck="false" />
+        <small>Tu Worker debe permitir el modelo que elijas abajo.</small>
+      </label>
+
+      <label class="field mode-field" data-mode="key">
+        <span>API key de OpenRouter</span>
         <div class="input-eye">
           <input type="password" id="apiKeyInput" placeholder="sk-or-v1-…" autocomplete="off" spellcheck="false" />
           <button type="button" class="eye-btn" id="toggleKey" aria-label="Mostrar API key" title="Mostrar API key">
@@ -151,14 +178,14 @@
             <svg class="eye-closed hidden" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
           </button>
         </div>
-        <small>Se guarda solo en este navegador. Si la llenas, se usa en lugar del servidor de MaruEmergencia.</small>
+        <small>Se guarda solo en este navegador.</small>
       </label>
 
-      <div class="field">
-        <span>Modelo <em>(opcional)</em></span>
+      <div class="field mode-field" data-mode="worker key">
+        <span>Modelo</span>
         <select id="modelSelect"><option value="">Cargando modelos…</option></select>
         <label class="check"><input type="checkbox" id="freeOnly" checked /> Mostrar solo modelos gratis</label>
-        <small id="modelHint">Los modelos <b>gratis</b> funcionan sin créditos (con límite de ~50 mensajes al día). Los de pago muestran el costo por millón de tokens.</small>
+        <small id="modelHint">Los modelos <b>gratis</b> funcionan sin créditos (con límite de mensajes al día). Los de pago muestran el costo por millón de tokens.</small>
       </div>
 
       <div class="danger-zone">

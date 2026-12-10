@@ -4,21 +4,26 @@
 (function () {
   const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
+  // Configuración guardada en este navegador:
+  //   mode: "default" (Worker de MaruEmergencia) | "worker" (Worker propio) | "key" (API key propia)
   function getSettings() {
-    try { return JSON.parse(localStorage.getItem("mamiu.settings") || "{}"); }
-    catch { return {}; }
+    let s = {};
+    try { s = JSON.parse(localStorage.getItem("mamiu.settings") || "{}") || {}; } catch {}
+    if (!["default", "worker", "key"].includes(s.mode)) s.mode = "default";
+    return s;
   }
 
   function resolveEndpoint() {
     const cfg = window.MAMIU_CONFIG;
     const s = getSettings();
-    const model = (s.model || "").trim() || cfg.MODEL;
+    const custom = (s.model || "").trim();
 
-    // 1) Key personal (opcional, guardada solo en este navegador)
-    if (s.apiKey && s.apiKey.trim()) {
+    // 3) API key propia → directo a OpenRouter
+    if (s.mode === "key") {
+      if (!s.apiKey || !s.apiKey.trim()) return null;
       return {
         url: OPENROUTER_URL,
-        model,
+        model: custom || cfg.MODEL,
         headers: {
           Authorization: `Bearer ${s.apiKey.trim()}`,
           "HTTP-Referer": location.origin,
@@ -26,9 +31,14 @@
         },
       };
     }
-    // 2) Worker de Cloudflare
+    // 2) Worker propio
+    if (s.mode === "worker") {
+      if (!s.workerUrl || !/^https?:\/\//i.test(s.workerUrl.trim())) return null;
+      return { url: s.workerUrl.trim().replace(/\/+$/, ""), model: custom || cfg.MODEL, headers: {} };
+    }
+    // 1) Predeterminada: Worker de MaruEmergencia con el modelo por defecto
     if (cfg.WORKER_URL) {
-      return { url: cfg.WORKER_URL.replace(/\/+$/, ""), model, headers: {} };
+      return { url: cfg.WORKER_URL.replace(/\/+$/, ""), model: cfg.MODEL, headers: {} };
     }
     return null;
   }
@@ -44,8 +54,8 @@
     if (!ep) {
       const err = new Error("NO_ENDPOINT");
       err.userMessage =
-        "Todavía no hay conexión configurada. Abre **⚙️ Configuración** y pega una API key de OpenRouter para probar, " +
-        "o pon la URL del Worker en `js/config.js`.";
+        "Falta completar la conexión. Abre **⚙️ Configuración** y pon tu API key o la URL de tu Worker, " +
+        "o regresa a la conexión **Predeterminada**.";
       throw err;
     }
 
