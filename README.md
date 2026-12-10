@@ -35,7 +35,7 @@ worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Page
 - **Preguntas y sugerencias:** edita `PREGUNTAS` en `js/prompt.js`.
 - **Temas:** edita o agrega paletas en `js/themes.js`.
 - **Pitch:** cambia los textos de las diapositivas en `js/pitch.js`.
-- **Modelo:** cambia `MODEL` en `js/config.js` (y en `ALLOWED_MODELS` del Worker).
+- **Modelo:** cambia `MODEL` en `js/config.js` (el Worker acepta modelos `:free` y los de `ALLOWED_PAID_MODELS`).
 
 ## Probar en tu compu
 

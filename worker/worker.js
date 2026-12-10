@@ -15,10 +15,15 @@ const ALLOWED_ORIGINS = [
   "http://127.0.0.1:8000",
 ];
 
-// Modelos permitidos (para que nadie lo use con modelos caros)
-const ALLOWED_MODELS = [
-  "google/gemini-2.5-flash",
-];
+// Modelos permitidos (para que nadie lo use con modelos caros).
+// Todos los modelos GRATIS (los que terminan en ":free") siempre se permiten.
+// Si algún día le pones créditos a OpenRouter, agrega aquí los de pago
+// que quieras permitir, por ejemplo: "google/gemini-2.5-flash"
+const ALLOWED_PAID_MODELS = [];
+
+function modelAllowed(model) {
+  return typeof model === "string" && (model.endsWith(":free") || ALLOWED_PAID_MODELS.includes(model));
+}
 
 // Límite de tokens por respuesta
 const MAX_TOKENS = 4000;
@@ -43,8 +48,8 @@ export default {
     try { body = await request.json(); }
     catch { return json({ error: { message: "JSON inválido" } }, 400, cors); }
 
-    const model = body.model || ALLOWED_MODELS[0];
-    if (!ALLOWED_MODELS.includes(model)) {
+    const model = body.model;
+    if (!modelAllowed(model)) {
       return json({ error: { message: `Modelo no permitido: ${model}` } }, 403, cors);
     }
     if (!Array.isArray(body.messages) || body.messages.length === 0 || body.messages.length > 100) {

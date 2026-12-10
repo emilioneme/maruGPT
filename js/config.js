@@ -13,8 +13,8 @@ window.MAMIU_CONFIG = {
 
   // Modelo de OpenRouter que se usa por defecto.
   // Lista completa: https://openrouter.ai/models
-  // Si lo cambias aquí, recuerda cambiarlo también en la lista
-  // ALLOWED_MODELS del Worker.
+  // El Worker solo acepta modelos gratis (":free") y los que pongas
+  // en ALLOWED_PAID_MODELS dentro de worker/worker.js.
   MODEL: "google/gemini-2.5-flash",
 
   // Temperatura: más alto = más creativo / loco. (0.0 – 1.5)
