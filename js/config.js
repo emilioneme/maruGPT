@@ -13,10 +13,10 @@ window.MAMIU_CONFIG = {
   // Lista completa: https://openrouter.ai/models
   // El Worker solo acepta modelos gratis (":free") y los que pongas
   // en ALLOWED_PAID_MODELS dentro de worker/worker.js.
-  MODEL: "meta/muse-ember-1.1:free",
+  MODEL: "nvidia/nemotron-3.5-lightning:free",
 
   // Nombre bonito del modelo por defecto (se muestra en Configuración).
-  MODEL_LABEL: "Meta: Muse Ember 1.1",
+  MODEL_LABEL: "NVIDIA: Nemotron 3.5 Lightning",
 
   // Temperatura: más alto = más creativo / loco. (0.0 – 1.5)
   TEMPERATURE: 0.9,

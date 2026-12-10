@@ -78,6 +78,15 @@ const PREGUNTAS = [
     multi: true,
   },
   {
+    id: "detalle",
+    icon: "📏",
+    label: "¿Quieren una respuesta concisa o detallada?",
+    promptLabel: "Tipo de respuesta",
+    placeholder: "Ej. Concisa",
+    suggestions: ["Concisa", "Detallada", "Intermedia", "Paso a paso con tiempos"],
+    multi: false,
+  },
+  {
     id: "notas",
     icon: "📝",
     label: "Notas específicas",
