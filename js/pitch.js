@@ -1,5 +1,5 @@
 // ===================================================================
-//  MamiuGPT — Shark Tank Pitch (modo presentación)
+//  MaruEmergencia — Shark Tank Pitch (modo presentación)
 // ===================================================================
 //  Cada diapositiva es una función que regresa HTML.
 //  Los elementos con class="a" aparecen animados (usa style="--d:N"
@@ -8,163 +8,150 @@
 (function () {
   const W = 1280, H = 720;
 
+  const LINK = "https://www.emilioneme.com/maruGPT/";
+  const LINK_TEXT = "www.emilioneme.com/maruGPT/";
+
   const SLIDES = [
     // 1. Portada
     () => `
       <div class="ps ps-cover">
-        <div class="kicker a">🦈 SHARK TANK · TEMPORADA FAMILIAR</div>
-        <h1 class="cover-title a" style="--d:1"><span class="pg">MamiuGPT</span></h1>
-        <p class="cover-sub a" style="--d:2">Las dinámicas familiares que tu familia no sabía que necesitaba</p>
-        <div class="cover-emojis a" style="--d:3">🎄 🎃 💍 👶 🎂 🎉</div>
+        <div class="kicker a">🦈 SHARK TANK NEXTLALPAN</div>
+        <h1 class="cover-title a" style="--d:1"><span class="pg">MaruEmergencia</span> <span class="siren">🚨</span></h1>
+        <p class="cover-sub a" style="--d:2">Un producto para Maru, y para todos a los que nos hace falta una Maru.</p>
       </div>`,
 
-    // 2. Hola Sharks
+    // 2. Hola Sharks + meme
+    () => `
+      <div class="ps ps-split">
+        <div class="split-text">
+          <h2 class="a">Hola, Sharks. 👋</h2>
+          <p class="lead a" style="--d:1">Hoy vengo por <b class="pg">TODOS sus regalos</b>, a cambio del <b class="pg">100%</b> de la siguiente dinámica familiar.</p>
+        </div>
+        <div class="meme a" style="--d:2">
+          <img src="img/sorprendidos.jpg" alt="Caras de sorprendidos" onerror="this.remove()" />
+          <div class="meme-fallback"><span>😱</span><span>😲</span><span>🤯</span><span>😳</span></div>
+          <div class="meme-cap">LOS SHARKS AHORITA:</div>
+        </div>
+      </div>`,
+
+    // 3. Sí, escucharon bien
     () => `
       <div class="ps ps-center">
-        <div class="huge-emoji a">👋</div>
-        <h2 class="a" style="--d:1">Hola, Sharks.</h2>
-        <p class="lead a" style="--d:2">Venimos a pedirles <b class="pg">1,000,000 de abrazos</b><br/>a cambio del <b class="pg">10% de la próxima Navidad</b>.</p>
+        <p class="ask-small a">Sí, escucharon bien…</p>
+        <div class="mega a" style="--d:1"><span class="pg">100%</span></div>
+        <h2 class="a" style="--d:2">de la próxima Navidad. 🎄</h2>
+        <p class="lead a" style="--d:3">Esto es porque les vengo a presentar <b>un producto increíble.</b></p>
       </div>`,
 
-    // 3. El problema
+    // 4. ¿Quién es Maru?
+    () => `
+      <div class="ps">
+        <div class="tag a">PRIMERO QUE NADA…</div>
+        <h2 class="a" style="--d:1">¿Quién es Maru?</h2>
+        <div class="roles">
+          ${[["👩‍👧‍👦", "Mamá"], ["💑", "Esposa"], ["💼", "Business woman"], ["🎉", "Alma de la fiesta"], ["✨", "…y muchas cosas más"]]
+            .map(([e, t], i) => `<span class="a" style="--d:${i + 2}">${e} ${t}</span>`).join("")}
+        </div>
+        <div class="trophy a" style="--d:7">
+          <span>🏆</span>
+          <p>Pero lo más importante, y toda la familia lo sabe:<br/>es la <b class="pg">Number 1 Planner</b> de dinámicas familiares.</p>
+        </div>
+      </div>`,
+
+    // 5. El problema
     () => `
       <div class="ps">
         <div class="tag a">EL PROBLEMA</div>
-        <h2 class="a" style="--d:1">Toda reunión familiar termina igual…</h2>
-        <div class="grid4">
-          ${[
-            ["📱", "Los primos", "pegados al celular"],
-            ["🪑", "Las tías", "en su mesa de siempre"],
-            ["😴", "El abuelo", "dormido a las 9 pm"],
-            ["🤷", "Alguien pregunta", "“¿y ahora qué hacemos?”"],
-          ].map(([e, t, s], i) => `<div class="card a" style="--d:${i + 2}"><span>${e}</span><b>${t}</b><small>${s}</small></div>`).join("")}
-        </div>
-        <p class="foot a" style="--d:6">Y planear algo divertido toma horas… <b>y siempre le toca a la misma persona.</b></p>
-      </div>`,
-
-    // 4. La solución
-    () => `
-      <div class="ps ps-center">
-        <div class="tag a">LA SOLUCIÓN</div>
-        <div class="sol-badge a" style="--d:1">${themeEmoji()}</div>
-        <h2 class="big a" style="--d:2"><span class="pg">MamiuGPT</span></h2>
-        <p class="lead a" style="--d:3">Una inteligencia artificial que diseña <b>dinámicas familiares a la medida</b>, en minutos.</p>
-        <div class="pills a" style="--d:4"><span>🎯 A tu medida</span><span>🎊 Cualquier ocasión</span><span>💸 Gratis</span></div>
-      </div>`,
-
-    // 5. Cómo funciona
-    () => `
-      <div class="ps">
-        <div class="tag a">CÓMO FUNCIONA</div>
-        <h2 class="a" style="--d:1">De cero a dinámica en 3 pasos</h2>
-        <div class="steps">
-          <div class="step a" style="--d:2"><i>1</i><span>📝</span><b>Contestas 7 preguntas</b><small>Personas, ocasión, experiencia, edades, lugar, presupuesto y notas.</small></div>
-          <div class="arrow a" style="--d:3">→</div>
-          <div class="step a" style="--d:4"><i>2</i><span>🧠</span><b>El Prompt Maestro</b><small>Combina tus respuestas con nuestra experiencia de dinámicas pasadas.</small></div>
-          <div class="arrow a" style="--d:5">→</div>
-          <div class="step a" style="--d:6"><i>3</i><span>🎉</span><b>Plan listo</b><small>Reglas, materiales y tiempos. Lo ajustas platicando con MamiuGPT.</small></div>
+        <h2 class="a" style="--d:1">¿Qué haríamos sin una Maru? 😰</h2>
+        <p class="lead a" style="--d:2">¿Qué pasa si nuestra Number 1 Planner…</p>
+        <div class="grid3">
+          ${[["🤒", "…se enferma?"], ["😴", "…está cansada?"], ["📋", "…está ocupada con sus otras 100 obligaciones?"]]
+            .map(([e, t], i) => `<div class="card a" style="--d:${i + 3}"><span>${e}</span><b>${t}</b></div>`).join("")}
         </div>
       </div>`,
 
-    // 6. Salsa secreta
+    // 6. Les presento
     () => `
-      <div class="ps">
-        <div class="tag a">NUESTRA SALSA SECRETA</div>
-        <h2 class="a" style="--d:1">Años de experiencia familiar en cada respuesta</h2>
-        <div class="grid2">
-          ${[
-            ["🎅", "Secret Santa con regalo secundario", "Regalo broma, meme, serenata… y todos adivinan a quién va."],
-            ["😇😈", "Diablos contra Santos", "Improvisación por equipos con jueces. El ángel y el diablo aconsejan."],
-            ["💍", "Equipo Novia vs. Equipo Novio", "Quizzes, bolsa de maíz, voltear el vaso… competencia total."],
-            ["⚽", "Gender Reveal mundialista", "6 equipos, torneo de fútbol y regalos para el campeón."],
-          ].map(([e, t, s], i) => `<div class="card row a" style="--d:${i + 2}"><span>${e}</span><div><b>${t}</b><small>${s}</small></div></div>`).join("")}
-        </div>
+      <div class="ps ps-center ps-reveal">
+        <p class="ask-small a">Les presento…</p>
+        <div class="reveal-siren a" style="--d:2">🚨</div>
+        <h1 class="reveal-title a" style="--d:3"><span class="pg">MaruEmergencia</span></h1>
+        <p class="sub a" style="--d:4">Para cuando hace falta una Maru.</p>
       </div>`,
 
-    // 7. Para cualquier ocasión
+    // 7. Escenario
     () => `
       <div class="ps">
-        <div class="tag a">PARA CUALQUIER OCASIÓN</div>
-        <h2 class="a" style="--d:1">Navidad, bodas, cumpleaños… y lo que se te ocurra</h2>
-        <div class="occ a" style="--d:2">
-          ${["🎄 Navidad", "🎆 Año Nuevo", "🪅 Posada", "💍 Boda", "🎃 Halloween", "🎂 Cumpleaños", "👶 Gender Reveal", "🌷 Día de las Madres", "🍼 Baby Shower", "🏡 Reunión casual"].map((o) => `<span>${o}</span>`).join("")}
-        </div>
-        <p class="sub a" style="--d:3">Y con <b>${(window.MAMIU_THEMES?.THEMES || []).length} temas de colores</b> para cada ocasión:</p>
-        <div class="swatches a" style="--d:4">
-          ${(window.MAMIU_THEMES?.THEMES || []).map((t) => `<div class="sw" title="${t.name}" style="background:linear-gradient(135deg, ${t.c.accent}, ${t.c.accent3})"><span>${t.emoji}</span></div>`).join("")}
-        </div>
-      </div>`,
-
-    // 8. Competencia
-    () => {
-      const rows = [
-        ["Hecha a la medida de tu familia", "✅", "❌", "✅"],
-        ["Lista en minutos", "❌", "🤏", "✅"],
-        ["Disponible 24/7", "❌", "✅", "✅"],
-        ["No se ofende si no te gusta", "❌", "✅", "✅"],
-        ["Gratis", "✅", "✅", "✅"],
-      ];
-      return `
-      <div class="ps">
-        <div class="tag a">LA COMPETENCIA</div>
-        <h2 class="a" style="--d:1">¿Por qué MamiuGPT?</h2>
-        <table class="cmp a" style="--d:2">
-          <thead><tr><th></th><th>👵 La tía organizadora</th><th>📌 Pinterest</th><th class="hl">${themeEmoji()} MamiuGPT</th></tr></thead>
-          <tbody>${rows.map((r) => `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="hl">${r[3]}</td></tr>`).join("")}</tbody>
-        </table>
-        <p class="foot small a" style="--d:3">* Con todo respeto y cariño para todas las tías organizadoras. 💐</p>
-      </div>`;
-    },
-
-    // 9. Modelo de negocio
-    () => `
-      <div class="ps">
-        <div class="tag a">MODELO DE NEGOCIO</div>
-        <h2 class="a" style="--d:1">Los números</h2>
-        <div class="money">
-          <div class="mcol a" style="--d:2">
-            <small>COSTOS</small>
-            <div class="mbig">$0</div>
-            <ul><li>🌐 Hosting en GitHub Pages: gratis</li><li>🤖 Modelos de IA gratis en OpenRouter</li><li>☕ Café del desarrollador: no incluido</li></ul>
-          </div>
-          <div class="mcol win a" style="--d:3">
-            <small>GANANCIAS</small>
-            <div class="mbig">∞</div>
-            <ul><li>😂 Risas</li><li>📸 Fotos chistosas para el grupo de WhatsApp</li><li>🤗 Abrazos</li><li>🏆 Ser la familia más divertida de la colonia</li></ul>
+        <div class="tag a">IMAGÍNENSE ESTO</div>
+        <div class="scenario">
+          <div class="countdown a" style="--d:1"><b>3</b><small>DÍAS</small></div>
+          <div class="scen-text">
+            <p class="lead a" style="--d:2">Están a 3 días de un evento importantísimo:</p>
+            <h2 class="a" style="--d:3">⛪ La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
+            <p class="lead a" style="--d:4">Pero se les olvidó por completo hacer una dinámica que haga resaltar el día.</p>
           </div>
         </div>
+        <div class="yabailo a" style="--d:6">¡Ya bailó! 😱</div>
       </div>`,
 
-    // 10. Tracción
+    // 8. El link
     () => `
       <div class="ps ps-center">
-        <div class="tag a">TRACCIÓN</div>
-        <h2 class="a" style="--d:1">Probado en la familia más exigente del mundo:</h2>
-        <h2 class="big a" style="--d:2"><span class="pg">la nuestra.</span></h2>
-        <div class="checks">
-          ${["Navidades con Secret Santa", "Bodas Novia vs. Novio", "Gender Reveal con torneo", "Diablos contra Santos"].map((c, i) => `<span class="a" style="--d:${i + 3}">✅ ${c}</span>`).join("")}
+        <p class="lead a">Pero recuerdan que tienen <b class="pg">MaruEmergencia</b> 🚨</p>
+        <h2 class="a" style="--d:1">Entonces abren este link:</h2>
+        <a class="big-link a" style="--d:2" href="${LINK}" target="_blank" rel="noopener">🔗 ${LINK_TEXT}</a>
+        <p class="sub a" style="--d:3">(o abran el link que acabo de mandar al chat 📲)</p>
+      </div>`,
+
+    // 9. Las preguntas
+    () => `
+      <div class="ps">
+        <div class="tag a">PASO 1</div>
+        <h2 class="a" style="--d:1">Contestan las preguntas</h2>
+        <p class="lead a" style="--d:2">Desde cuánta gente, hasta con cuánto budget cuentan.</p>
+        <div class="qmock">
+          ${(window.MAMIU_PROMPT?.PREGUNTAS || []).map((p, i) => `<div class="qm a" style="--d:${i + 3}"><span>${p.icon || "❓"}</span>${p.label}</div>`).join("")}
         </div>
       </div>`,
 
-    // 11. El trato
+    // 10. La nota
     () => `
-      <div class="ps ps-center ps-ask">
-        <div class="tag a">EL TRATO</div>
-        <p class="ask-small a" style="--d:1">Pedimos</p>
-        <div class="ask-big a" style="--d:2"><span class="pg">1,000,000 de abrazos</span> 🤗</div>
-        <p class="ask-small a" style="--d:3">a cambio del</p>
-        <div class="ask-big a" style="--d:4"><span class="pg">10% de la próxima Navidad</span> 🎄</div>
-        <p class="sub a" style="--d:5">Incluye: derecho a escoger el primer regalo del Secret Santa.</p>
+      <div class="ps">
+        <div class="tag a">PASO 2</div>
+        <h2 class="a" style="--d:1">Le meten una nota extra 📝</h2>
+        <div class="note-card a" style="--d:2">
+          <div class="note-label">📝 Notas específicas</div>
+          <div class="note-text">MARU EMERGENCIA, SE ME OLVIDÓ POR COMPLETO Y ES EN TRES DÍAS. POR FAVOR HAZME UNA DINÁMICA QUE PUEDA ORGANIZAR DE AQUÍ AL DOMINGO.<i class="caret"></i></div>
+        </div>
+        <div class="note-btn a" style="--d:4">Crear dinámica 🎉</div>
+      </div>`,
+
+    // 11. ¡Listo!
+    () => `
+      <div class="ps ps-split">
+        <div class="split-text">
+          <div class="mega small a"><span class="pg">¡LISTO!</span></div>
+          <p class="lead a" style="--d:1"><b>MaruEmergencia</b> les soluciona el problema, y de ahora en adelante <b>no se tienen que volver a preocupar.</b></p>
+        </div>
+        <div class="chat-mock a" style="--d:2">
+          <div class="cm-head"><span>🚨</span> MaruEmergencia</div>
+          <p><b>¡Tranquilo, aquí está tu plan para el domingo!</b></p>
+          <ul>
+            <li>✅ Dinámica lista para todas las edades</li>
+            <li>✅ Materiales que consigues hoy</li>
+            <li>✅ Tiempos y reglas paso a paso</li>
+            <li>✅ Premios para los ganadores</li>
+          </ul>
+        </div>
       </div>`,
 
     // 12. Cierre
     () => `
       <div class="ps ps-center">
-        <div class="huge-emoji a">🤝</div>
-        <h2 class="big a" style="--d:1">¿Hay trato?</h2>
-        <p class="lead a" style="--d:2">Pruébalo ahora y armen la mejor reunión familiar de su vida.</p>
-        <button class="pitch-cta a" style="--d:3" data-action="try">✨ Probar MamiuGPT</button>
-        <p class="sub a" style="--d:4">Gracias, Sharks. 🦈</p>
+        <div class="huge-emoji a">🦈🎁</div>
+        <h2 class="big a" style="--d:1">¿Qué dicen, Sharks?</h2>
+        <p class="lead a" style="--d:2">¿Todos sus regalos son míos? 😏</p>
+        <button class="pitch-cta a" style="--d:3" data-action="try">🚨 Probar MaruEmergencia</button>
       </div>`,
   ];
 

@@ -1,5 +1,5 @@
 // ===================================================================
-//  MamiuGPT — Lógica de la app
+//  MaruEmergencia — Lógica de la app
 // ===================================================================
 (function () {
   const { PREGUNTAS, construirPromptMaestro } = window.MAMIU_PROMPT;
@@ -69,7 +69,7 @@
     $("formView").classList.toggle("hidden", name !== "form");
     $("chatView").classList.toggle("hidden", name !== "chat");
     $("composerWrap").classList.toggle("hidden", name !== "chat");
-    if (name !== "chat") $("topbarTitle").textContent = name === "form" ? "Nueva dinámica" : "MamiuGPT";
+    if (name !== "chat") $("topbarTitle").textContent = name === "form" ? "Nueva dinámica" : "MaruEmergencia";
   }
 
   // ---------------------------------------------------------------
@@ -601,7 +601,7 @@
     const s = API.getSettings();
     const el = $("connStatus");
     if (s.apiKey) el.textContent = "🔑 Conectado con tu API key personal.";
-    else if (window.MAMIU_CONFIG.WORKER_URL) el.textContent = "✅ Conectado al servidor de MamiuGPT.";
+    else if (window.MAMIU_CONFIG.WORKER_URL) el.textContent = "✅ Conectado al servidor de MaruEmergencia.";
     else el.textContent = "⚠️ Aún no hay servidor configurado. Para probar, pega una API key de OpenRouter.";
   }
 

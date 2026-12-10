@@ -1,5 +1,5 @@
 // ===================================================================
-//  MamiuGPT — Temas de colores
+//  MaruEmergencia — Temas de colores
 // ===================================================================
 //  Cada tema define su paleta (variables CSS), un emoji principal y
 //  los emojis que flotan en el fondo de la pantalla de bienvenida.

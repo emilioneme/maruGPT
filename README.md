@@ -1,4 +1,4 @@
-# 💜 MamiuGPT
+# 💜 MaruEmergencia
 
 Un asistente tipo ChatGPT (pero morado) para **crear dinámicas familiares divertidas**.
 Sitio 100% estático: HTML + CSS + JavaScript, hospedado en GitHub Pages. Usa modelos de [OpenRouter](https://openrouter.ai).
@@ -8,7 +8,7 @@ Sitio 100% estático: HTML + CSS + JavaScript, hospedado en GitHub Pages. Usa mo
 1. Le picas a **Crear Nueva Dinámica**.
 2. Contestas unas preguntas (cuántas personas, ocasión, tipo de experiencia, edades, lugar, notas). Puedes escribir o tocar las sugerencias.
 3. Se crea una sesión nueva y se manda el **Prompt Maestro** con tus respuestas y ejemplos de dinámicas pasadas.
-4. Platicas con MamiuGPT para afinar la dinámica.
+4. Platicas con MaruEmergencia para afinar la dinámica.
 
 Las sesiones se guardan en el navegador (`localStorage`); cada persona ve las suyas.
 
@@ -25,6 +25,7 @@ js/markdown.js      Renderizador de Markdown
 js/app.js           Lógica de la interfaz
 js/themes.js        🎨 Temas de colores (11 paletas)
 js/pitch.js         🦈 Diapositivas del Shark Tank Pitch
+img/                Imágenes del pitch (sorprendidos.jpg = meme de la diapositiva 2)
 worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Pages)
 ```
 

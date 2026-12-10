@@ -1,5 +1,5 @@
 // ===================================================================
-//  MamiuGPT — Conexión con el LLM (vía Worker o key personal)
+//  MaruEmergencia — Conexión con el LLM (vía Worker o key personal)
 // ===================================================================
 (function () {
   const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";

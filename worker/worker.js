@@ -1,5 +1,5 @@
 // ===================================================================
-//  MamiuGPT — Cloudflare Worker (proxy hacia OpenRouter)
+//  MaruEmergencia — Cloudflare Worker (proxy hacia OpenRouter)
 // ===================================================================
 //  Este código NO se sirve en GitHub Pages: se copia y pega en
 //  Cloudflare Workers. La API key vive en Cloudflare como secreto
@@ -9,6 +9,8 @@
 // Sitios que pueden usar este Worker (tu GitHub Pages + pruebas locales)
 const ALLOWED_ORIGINS = [
   "https://emilioneme.github.io",
+  "https://www.emilioneme.com",
+  "https://emilioneme.com",
   "http://localhost:8000",
   "http://127.0.0.1:8000",
 ];
@@ -55,7 +57,7 @@ export default {
         Authorization: `Bearer ${env.OPENROUTER_KEY}`,
         "Content-Type": "application/json",
         "HTTP-Referer": origin,
-        "X-Title": "MamiuGPT",
+        "X-Title": "MaruEmergencia",
       },
       body: JSON.stringify({
         model,
