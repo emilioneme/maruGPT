@@ -175,6 +175,11 @@
     if (cta) cta.addEventListener("click", () => { close(); onTry && onTry(); });
   }
 
+  // Celular / pantalla chica: controles flotantes y toques en los lados
+  const COMPACT = "(max-width: 900px), (max-height: 520px)";
+  const isCompact = () => window.matchMedia(COMPACT).matches;
+  const isTouch = () => window.matchMedia("(pointer: coarse)").matches;
+
   function fit() {
     const wrap = $("pitchStageWrap");
     const s = Math.min(wrap.clientWidth / W, wrap.clientHeight / H);
@@ -196,11 +201,21 @@
     $("pitch").classList.remove("hidden");
     render();
     fit();
-    $("pitchNext").focus();
+    if (!isTouch()) $("pitchNext").focus();
+
+    // En celular: pantalla completa y girar a horizontal (donde el navegador lo permita)
+    if (isTouch()) {
+      const el = $("pitch");
+      const lock = () => screen.orientation?.lock?.("landscape").catch(() => {});
+      if (el.requestFullscreen && !document.fullscreenElement) {
+        el.requestFullscreen().then(lock).catch(() => {});
+      } else lock();
+    }
   }
 
   function close() {
     $("pitch").classList.add("hidden");
+    try { screen.orientation?.unlock?.(); } catch {}
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   }
 
@@ -216,6 +231,7 @@
       else $("pitch").requestFullscreen?.().catch(() => {});
     });
     window.addEventListener("resize", () => isOpen() && fit());
+    window.addEventListener("orientationchange", () => isOpen() && setTimeout(fit, 150));
     document.addEventListener("fullscreenchange", () => isOpen() && setTimeout(fit, 50));
     document.addEventListener("mamiu:theme", () => isOpen() && render());
 
@@ -227,6 +243,15 @@
       else if (e.key === "End") go(SLIDES.length - 1);
       else if (e.key === "Escape" && !document.fullscreenElement) close();
       else if (e.key === "f" || e.key === "F") $("pitchFull").click();
+    });
+
+    // Tocar el lado izquierdo/derecho de la diapositiva (celular)
+    $("pitchStageWrap").addEventListener("click", (e) => {
+      if (!isCompact() || e.target.closest("a, button")) return;
+      const r = $("pitchStageWrap").getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width;
+      if (x < 0.3) go(idx - 1);
+      else if (x > 0.7) go(idx + 1);
     });
 
     // Deslizar en celular
