@@ -160,7 +160,7 @@
 
   function render() {
     const stage = $("pitchStage");
-    stage.innerHTML = `<div class="ps-bg"><div class="b1"></div><div class="b2"></div></div>` + SLIDES[idx]();
+    stage.innerHTML = SLIDES[idx]();
     $("pitchCount").textContent = `${idx + 1} / ${SLIDES.length}`;
     $("pitchPrev").disabled = idx === 0;
     $("pitchNext").disabled = idx === SLIDES.length - 1;

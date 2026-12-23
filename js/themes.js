@@ -76,7 +76,7 @@
     if (meta) meta.setAttribute("content", t.c.bg);
     const icon = document.querySelector('link[rel="icon"]');
     if (icon) icon.href = "data:image/svg+xml," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="26" fill="${t.c.accent}"/><path d="M27 72V30l23 26 23-26v42" fill="none" stroke="${t.c.on}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="13" fill="${t.c.accent}"/><path d="M27 72V30l23 26 23-26v42" fill="none" stroke="${t.c.on}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`
     );
     localStorage.setItem(KEY, t.id);
     document.dispatchEvent(new CustomEvent("mamiu:theme", { detail: t }));
