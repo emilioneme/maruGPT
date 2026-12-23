@@ -1,4 +1,4 @@
-# 💜 MaruEmergencia
+# MaruEmergencia
 
 Un asistente tipo ChatGPT (pero morado) para **crear dinámicas familiares divertidas**.
 Sitio 100% estático: HTML + CSS + JavaScript, hospedado en GitHub Pages. Usa modelos de [OpenRouter](https://openrouter.ai).
@@ -18,13 +18,13 @@ Las sesiones se guardan en el navegador (`localStorage`); cada persona ve las su
 index.html          Página principal
 css/styles.css      Estilos
 css/pitch.css       Estilos del Shark Tank Pitch
-js/config.js        ⚙️ URL del Worker, modelo, temperatura
-js/prompt.js        ✏️ Prompt Maestro, ejemplos de dinámicas y preguntas
+js/config.js        URL del Worker, modelo, temperatura
+js/prompt.js        Prompt Maestro, ejemplos de dinámicas y preguntas
 js/api.js           Conexión con el LLM (streaming)
 js/markdown.js      Renderizador de Markdown
 js/app.js           Lógica de la interfaz
-js/themes.js        🎨 Temas de colores (11 paletas)
-js/pitch.js         🦈 Diapositivas del Shark Tank Pitch
+js/themes.js        Temas de colores (11 paletas)
+js/pitch.js         Diapositivas del Shark Tank Pitch
 img/                Imágenes del pitch (sorprendidos.jpg = meme de la diapositiva 2)
 worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Pages)
 ```
@@ -43,7 +43,7 @@ worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Page
 python3 -m http.server 8000
 ```
 
-Abre http://localhost:8000. Si todavía no tienes el Worker, entra a **⚙️ Configuración** y pega una API key de OpenRouter (se guarda solo en tu navegador).
+Abre http://localhost:8000. Si todavía no tienes el Worker, entra a **Configuración** y pega una API key de OpenRouter (se guarda solo en tu navegador).
 
 ## Conexión con OpenRouter
 

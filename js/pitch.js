@@ -15,8 +15,8 @@
     // 1. Portada
     () => `
       <div class="ps ps-cover">
-        <div class="kicker a">🦈 SHARK TANK NEXTLALPAN</div>
-        <h1 class="cover-title a" style="--d:1"><span class="pg">MaruEmergencia</span> <span class="siren">🚨</span></h1>
+        <div class="kicker a">SHARK TANK NEXTLALPAN</div>
+        <h1 class="cover-title a" style="--d:1"><span class="pg">MaruEmergencia</span></h1>
         <p class="cover-sub a" style="--d:2">Un producto para Maru, y para todos a los que nos hace falta una Maru.</p>
       </div>`,
 
@@ -24,12 +24,12 @@
     () => `
       <div class="ps ps-split">
         <div class="split-text">
-          <h2 class="a">Hola, Sharks. 👋</h2>
+          <h2 class="a">Hola, Sharks.</h2>
           <p class="lead a" style="--d:1">Hoy vengo por <b class="pg">TODOS sus regalos</b>, a cambio del <b class="pg">100%</b> de la siguiente dinámica familiar.</p>
         </div>
         <div class="meme a" style="--d:2">
           <img src="img/sorprendidos.jpg" alt="Caras de sorprendidos" onerror="this.remove()" />
-          <div class="meme-fallback"><span>😱</span><span>😲</span><span>🤯</span><span>😳</span></div>
+          <div class="meme-fallback">¿¡QUÉ!?</div>
           <div class="meme-cap">LOS SHARKS AHORITA:</div>
         </div>
       </div>`,
@@ -39,7 +39,7 @@
       <div class="ps ps-center">
         <p class="ask-small a">Sí, escucharon bien…</p>
         <div class="mega a" style="--d:1"><span class="pg">100%</span></div>
-        <h2 class="a" style="--d:2">de la próxima Navidad. 🎄</h2>
+        <h2 class="a" style="--d:2">de la próxima Navidad.</h2>
         <p class="lead a" style="--d:3">Esto es porque les vengo a presentar <b>un producto increíble.</b></p>
       </div>`,
 
@@ -49,11 +49,11 @@
         <div class="tag a">PRIMERO QUE NADA…</div>
         <h2 class="a" style="--d:1">¿Quién es Maru?</h2>
         <div class="roles">
-          ${[["👩‍👧‍👦", "Mamá"], ["💑", "Esposa"], ["💼", "Business woman"], ["🎉", "Alma de la fiesta"], ["✨", "…y muchas cosas más"]]
-            .map(([e, t], i) => `<span class="a" style="--d:${i + 2}">${e} ${t}</span>`).join("")}
+          ${["Mamá", "Esposa", "Business woman", "Alma de la fiesta", "…y muchas cosas más"]
+            .map((t, i) => `<span class="a" style="--d:${i + 2}">${t}</span>`).join("")}
         </div>
         <div class="trophy a" style="--d:7">
-          <span>🏆</span>
+          <span class="pg">#1</span>
           <p>Pero lo más importante, y toda la familia lo sabe:<br/>es la <b class="pg">Number 1 Planner</b> de dinámicas familiares.</p>
         </div>
       </div>`,
@@ -62,11 +62,11 @@
     () => `
       <div class="ps">
         <div class="tag a">EL PROBLEMA</div>
-        <h2 class="a" style="--d:1">¿Qué haríamos sin una Maru? 😰</h2>
+        <h2 class="a" style="--d:1">¿Qué haríamos sin una Maru?</h2>
         <p class="lead a" style="--d:2">¿Qué pasa si nuestra Number 1 Planner…</p>
         <div class="grid3">
-          ${[["🤒", "…se enferma?"], ["😴", "…está cansada?"], ["📋", "…está ocupada con sus otras 100 obligaciones?"]]
-            .map(([e, t], i) => `<div class="card a" style="--d:${i + 3}"><span>${e}</span><b>${t}</b></div>`).join("")}
+          ${["…se enferma?", "…está cansada?", "…está ocupada con sus otras 100 obligaciones?"]
+            .map((t, i) => `<div class="card a" style="--d:${i + 3}"><b>${t}</b></div>`).join("")}
         </div>
       </div>`,
 
@@ -74,7 +74,6 @@
     () => `
       <div class="ps ps-center ps-reveal">
         <p class="ask-small a">Les presento…</p>
-        <div class="reveal-siren a" style="--d:2">🚨</div>
         <h1 class="reveal-title a" style="--d:3"><span class="pg">MaruEmergencia</span></h1>
         <p class="sub a" style="--d:4">Para cuando hace falta una Maru.</p>
       </div>`,
@@ -87,20 +86,20 @@
           <div class="countdown a" style="--d:1"><b>3</b><small>DÍAS</small></div>
           <div class="scen-text">
             <p class="lead a" style="--d:2">Están a 3 días de un evento importantísimo:</p>
-            <h2 class="a" style="--d:3">⛪ La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
+            <h2 class="a" style="--d:3">La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
             <p class="lead a" style="--d:4">Pero se les olvidó por completo hacer una dinámica que haga resaltar el día.</p>
           </div>
         </div>
-        <div class="yabailo a" style="--d:6">¡Ya bailó! 😱</div>
+        <div class="yabailo a" style="--d:6">¡Ya bailó!</div>
       </div>`,
 
     // 8. El link
     () => `
       <div class="ps ps-center">
-        <p class="lead a">Pero recuerdan que tienen <b class="pg">MaruEmergencia</b> 🚨</p>
+        <p class="lead a">Pero recuerdan que tienen <b class="pg">MaruEmergencia</b></p>
         <h2 class="a" style="--d:1">Entonces abren este link:</h2>
-        <a class="big-link a" style="--d:2" href="${LINK}" target="_blank" rel="noopener">🔗 ${LINK_TEXT}</a>
-        <p class="sub a" style="--d:3">(o abran el link que acabo de mandar al chat 📲)</p>
+        <a class="big-link a" style="--d:2" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
+        <p class="sub a" style="--d:3">(o abran el link que acabo de mandar al chat)</p>
       </div>`,
 
     // 9. Las preguntas
@@ -110,7 +109,7 @@
         <h2 class="a" style="--d:1">Contestan las preguntas</h2>
         <p class="lead a" style="--d:2">Desde cuánta gente, hasta con cuánto budget cuentan.</p>
         <div class="qmock">
-          ${(window.MAMIU_PROMPT?.PREGUNTAS || []).map((p, i) => `<div class="qm a" style="--d:${i + 3}"><span>${p.icon || "❓"}</span>${p.label}</div>`).join("")}
+          ${(window.MAMIU_PROMPT?.PREGUNTAS || []).map((p, i) => `<div class="qm a" style="--d:${i + 3}"><span>${i + 1}</span>${p.label}</div>`).join("")}
         </div>
       </div>`,
 
@@ -118,12 +117,12 @@
     () => `
       <div class="ps">
         <div class="tag a">PASO 2</div>
-        <h2 class="a" style="--d:1">Le meten una nota extra 📝</h2>
+        <h2 class="a" style="--d:1">Le meten una nota extra</h2>
         <div class="note-card a" style="--d:2">
-          <div class="note-label">📝 Notas específicas</div>
+          <div class="note-label">Notas específicas</div>
           <div class="note-text">MARU EMERGENCIA, SE ME OLVIDÓ POR COMPLETO Y ES EN TRES DÍAS. POR FAVOR HAZME UNA DINÁMICA QUE PUEDA ORGANIZAR DE AQUÍ AL DOMINGO.<i class="caret"></i></div>
         </div>
-        <div class="note-btn a" style="--d:4">Crear dinámica 🎉</div>
+        <div class="note-btn a" style="--d:4">Crear dinámica</div>
       </div>`,
 
     // 11. ¡Listo!
@@ -134,13 +133,13 @@
           <p class="lead a" style="--d:1"><b>MaruEmergencia</b> les soluciona el problema, y de ahora en adelante <b>no se tienen que volver a preocupar.</b></p>
         </div>
         <div class="chat-mock a" style="--d:2">
-          <div class="cm-head"><span>🚨</span> MaruEmergencia</div>
+          <div class="cm-head"><span>M</span> MaruEmergencia</div>
           <p><b>¡Tranquilo, aquí está tu plan para el domingo!</b></p>
           <ul>
-            <li>✅ Dinámica lista para todas las edades</li>
-            <li>✅ Materiales que consigues hoy</li>
-            <li>✅ Tiempos y reglas paso a paso</li>
-            <li>✅ Premios para los ganadores</li>
+            <li>Dinámica lista para todas las edades</li>
+            <li>Materiales que consigues hoy</li>
+            <li>Tiempos y reglas paso a paso</li>
+            <li>Premios para los ganadores</li>
           </ul>
         </div>
       </div>`,
@@ -148,16 +147,11 @@
     // 12. Cierre
     () => `
       <div class="ps ps-center">
-        <div class="huge-emoji a">🦈🎁</div>
         <h2 class="big a" style="--d:1">¿Qué dicen, Sharks?</h2>
-        <p class="lead a" style="--d:2">¿Todos sus regalos son míos? 😏</p>
-        <button class="pitch-cta a" style="--d:3" data-action="try">🚨 Probar MaruEmergencia</button>
+        <p class="lead a" style="--d:2">¿Todos sus regalos son míos?</p>
+        <button class="pitch-cta a" style="--d:3" data-action="try">Probar MaruEmergencia</button>
       </div>`,
   ];
-
-  function themeEmoji() {
-    return window.MAMIU_THEMES ? window.MAMIU_THEMES.current().emoji : "💜";
-  }
 
   // ---------------------------------------------------------------
   const $ = (id) => document.getElementById(id);
@@ -166,7 +160,7 @@
 
   function render() {
     const stage = $("pitchStage");
-    stage.innerHTML = `<div class="ps-bg"><div class="b1"></div><div class="b2"></div><div class="shark">🦈</div></div>` + SLIDES[idx]();
+    stage.innerHTML = `<div class="ps-bg"><div class="b1"></div><div class="b2"></div></div>` + SLIDES[idx]();
     $("pitchCount").textContent = `${idx + 1} / ${SLIDES.length}`;
     $("pitchPrev").disabled = idx === 0;
     $("pitchNext").disabled = idx === SLIDES.length - 1;

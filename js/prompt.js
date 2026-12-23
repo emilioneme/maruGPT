@@ -4,7 +4,7 @@
 
 // -------------------------------------------------------------------
 //  EJEMPLOS DE DINÁMICAS QUE HEMOS HECHO ANTES
-//  ✏️  Para agregar más, añade otro elemento a la lista.
+//  Para agregar más, añade otro elemento a la lista.
 // -------------------------------------------------------------------
 const EJEMPLOS_DINAMICAS = [
   "NAVIDAD — Secret Santa con regalo secundario: además del regalo normal, cada quien le da a su Secret Santa un regalo extra que puede ser un regalo broma, un meme hecho especialmente para esa persona, solucionarle un problema, o dedicarle una serenata con una canción. Todos tienen que adivinar a quién se lo está regalando.",
@@ -20,12 +20,10 @@ const EJEMPLOS_DINAMICAS = [
 //  - promptLabel: cómo aparece en el Prompt Maestro
 //  - suggestions: chips sugeridos (se pueden combinar y editar a mano)
 //  - multi:     si se pueden elegir varias sugerencias a la vez
-//  - icon:      emoji que se muestra junto a la pregunta
 // -------------------------------------------------------------------
 const PREGUNTAS = [
   {
     id: "personas",
-    icon: "👥",
     label: "¿Cuántas personas van a participar?",
     promptLabel: "Número de personas",
     placeholder: "Ej. 12",
@@ -34,7 +32,6 @@ const PREGUNTAS = [
   },
   {
     id: "ocasion",
-    icon: "🎊",
     label: "¿Cuál es la ocasión?",
     promptLabel: "Ocasión",
     placeholder: "Ej. Navidad",
@@ -43,7 +40,6 @@ const PREGUNTAS = [
   },
   {
     id: "experiencia",
-    icon: "🎭",
     label: "¿Qué tipo de experiencia quieren?",
     promptLabel: "Tipo de experiencia",
     placeholder: "Ej. Caótica y competitiva",
@@ -52,7 +48,6 @@ const PREGUNTAS = [
   },
   {
     id: "edades",
-    icon: "👵",
     label: "¿Cuál es el rango de edades?",
     promptLabel: "Rango de edades",
     placeholder: "Ej. De 5 a 85 años",
@@ -61,7 +56,6 @@ const PREGUNTAS = [
   },
   {
     id: "lugar",
-    icon: "🏡",
     label: "¿Dentro o fuera de casa?",
     promptLabel: "Lugar",
     placeholder: "Ej. Jardín",
@@ -70,7 +64,6 @@ const PREGUNTAS = [
   },
   {
     id: "presupuesto",
-    icon: "💰",
     label: "¿Cuánto presupuesto hay o qué limitaciones tienen?",
     promptLabel: "Presupuesto / limitaciones",
     placeholder: "Ej. Máximo $500 en total, solo con lo que haya en casa…",
@@ -79,7 +72,6 @@ const PREGUNTAS = [
   },
   {
     id: "detalle",
-    icon: "📏",
     label: "¿Quieren una respuesta concisa o detallada?",
     promptLabel: "Tipo de respuesta",
     placeholder: "Ej. Concisa",
@@ -88,7 +80,6 @@ const PREGUNTAS = [
   },
   {
     id: "notas",
-    icon: "📝",
     label: "Notas específicas",
     promptLabel: "Notas específicas",
     placeholder: "Ej. El abuelo no puede estar mucho tiempo de pie, tenemos 30 minutos, presupuesto bajo…",

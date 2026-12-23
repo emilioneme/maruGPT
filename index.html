@@ -6,7 +6,7 @@
   <title>MaruEmergencia</title>
   <meta name="description" content="MaruEmergencia — para Maru, y para todos a los que nos hace falta una Maru. Crea dinámicas familiares divertidas." />
   <meta name="theme-color" content="#170b29" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💜</text></svg>" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='26' fill='%23a855f7'/><path d='M27 72V30l23 26 23-26v42' fill='none' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +20,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand">
-          <span class="brand-logo theme-emoji">💜</span>
+          <span class="brand-logo" aria-hidden="true">M</span>
           <span class="brand-name">MaruEmergencia</span>
         </div>
         <button class="icon-btn only-mobile" id="closeSidebar" aria-label="Cerrar menú">✕</button>
@@ -35,9 +35,9 @@
       <nav class="sessions" id="sessionList" aria-label="Dinámicas guardadas"></nav>
 
       <div class="sidebar-footer">
-        <button class="footer-btn pitch-link" id="pitchBtnSide"><span>🦈</span> Shark Tank Pitch</button>
-        <button class="footer-btn" id="themeBtn"><span class="theme-emoji">💜</span> Tema: <b id="themeName">Morado</b></button>
-        <button class="footer-btn" id="settingsBtn"><span>⚙️</span> Configuración</button>
+        <button class="footer-btn pitch-link" id="pitchBtnSide"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3"/></svg> Shark Tank Pitch</button>
+        <button class="footer-btn" id="themeBtn"><span class="theme-dot"></span> Tema: <b id="themeName">Morado</b></button>
+        <button class="footer-btn" id="settingsBtn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg> Configuración</button>
       </div>
     </aside>
     <div class="backdrop" id="backdrop"></div>
@@ -53,25 +53,22 @@
         <button class="icon-btn only-mobile" id="openSidebar" aria-label="Abrir menú">☰</button>
         <h1 class="topbar-title" id="topbarTitle">MaruEmergencia</h1>
         <div class="topbar-actions">
-          <button class="chip-btn" id="themeBtnTop" title="Cambiar tema"><span class="theme-emoji">💜</span><span class="hide-sm">Tema</span></button>
-          <button class="chip-btn chip-pitch" id="pitchBtnTop" title="Ver el Shark Tank Pitch"><span>🦈</span><span class="hide-sm">Pitch</span></button>
+          <button class="chip-btn" id="themeBtnTop" title="Cambiar tema" aria-label="Cambiar tema"><span class="theme-dot"></span><span class="hide-sm">Tema</span></button>
+          <button class="chip-btn chip-pitch" id="pitchBtnTop" title="Ver el Shark Tank Pitch" aria-label="Ver el Shark Tank Pitch"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18M5 4v11h14V4M12 15v3M8 21l4-3 4 3"/></svg><span class="hide-sm">Pitch</span></button>
         </div>
       </header>
 
       <!-- Vista: bienvenida -->
       <section class="view welcome" id="welcomeView">
-        <div class="floaters" id="floaters" aria-hidden="true"></div>
         <div class="welcome-inner">
-          <div class="hero-badge"><span class="theme-emoji">💜</span></div>
           <h2 class="hero-title">¿Qué dinámica <span class="grad">armamos hoy</span>?</h2>
           <p class="hero-sub">Soy <b>MaruEmergencia</b>. Contesta unas preguntas y te ayudo a planear una dinámica familiar divertida, a la medida de tu familia y tu ocasión.</p>
-          <button class="primary-btn big" id="welcomeNewBtn">✨ Crear Nueva Dinámica</button>
+          <button class="primary-btn big" id="welcomeNewBtn">Crear Nueva Dinámica</button>
 
           <div class="starters-label">o empieza con una ocasión</div>
           <div class="starters" id="starters"></div>
 
           <button class="pitch-banner" id="pitchBtnWelcome">
-            <span class="pb-emoji">🦈</span>
             <span class="pb-text"><b>Shark Tank Pitch</b><small>Conoce MaruEmergencia en modo presentación</small></span>
             <span class="pb-arrow">→</span>
           </button>
@@ -82,7 +79,6 @@
       <section class="view form-view hidden" id="formView">
         <form class="dyn-form" id="dynForm" autocomplete="off">
           <div class="form-head">
-            <div class="form-emoji theme-emoji">💜</div>
             <div>
               <h2>Nueva dinámica</h2>
               <p>Contesta lo que quieras: escribe libremente o toca las sugerencias.</p>
@@ -95,7 +91,7 @@
           <div id="questions"></div>
           <div class="form-actions sticky">
             <button type="button" class="ghost-btn" id="cancelForm">Cancelar</button>
-            <button type="submit" class="primary-btn">Crear dinámica 🎉</button>
+            <button type="submit" class="primary-btn">Crear dinámica</button>
           </div>
         </form>
       </section>
@@ -125,7 +121,7 @@
   <div class="modal hidden" id="themeModal" role="dialog" aria-modal="true" aria-labelledby="themeTitle">
     <div class="modal-card wide">
       <div class="modal-head">
-        <h3 id="themeTitle">🎨 Elige un tema</h3>
+        <h3 id="themeTitle">Elige un tema</h3>
         <button class="icon-btn" data-close="themeModal" aria-label="Cerrar">✕</button>
       </div>
       <p class="muted">El tema se guarda en este navegador.</p>
@@ -137,7 +133,7 @@
   <div class="modal hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="settingsTitle">⚙️ Configuración</h3>
+        <h3 id="settingsTitle">Configuración</h3>
         <button class="icon-btn" data-close="settingsModal" aria-label="Cerrar">✕</button>
       </div>
       <p class="muted" id="connStatus"></p>
@@ -147,17 +143,14 @@
         <div class="modes">
           <label class="mode-opt">
             <input type="radio" name="connMode" value="default" />
-            <span class="mode-ico">⭐</span>
             <span class="mode-txt"><b>Predeterminada</b><small id="defaultModeDesc">Servidor de MaruEmergencia</small></span>
           </label>
           <label class="mode-opt">
             <input type="radio" name="connMode" value="worker" />
-            <span class="mode-ico">🛠️</span>
             <span class="mode-txt"><b>Mi propio Worker</b><small>La URL de tu Cloudflare Worker</small></span>
           </label>
           <label class="mode-opt">
             <input type="radio" name="connMode" value="key" />
-            <span class="mode-ico">🔑</span>
             <span class="mode-txt"><b>Mi API key</b><small>Directo a OpenRouter con el modelo que quieras</small></span>
           </label>
         </div>
@@ -189,7 +182,7 @@
       </div>
 
       <div class="danger-zone">
-        <button class="ghost-btn danger" id="clearAllBtn" type="button">🗑 Borrar todas las dinámicas</button>
+        <button class="ghost-btn danger" id="clearAllBtn" type="button">Borrar todas las dinámicas</button>
       </div>
 
       <div class="form-actions">
@@ -204,7 +197,7 @@
     <div class="pitch-stage-wrap" id="pitchStageWrap">
       <div class="pitch-stage" id="pitchStage"></div>
     </div>
-    <div class="pitch-rotate" aria-hidden="true">📱↻ Gira tu celular para verlo en grande</div>
+    <div class="pitch-rotate" aria-hidden="true">Gira tu celular para verlo en grande</div>
     <div class="pitch-controls">
       <button class="pc-btn" id="pitchPrev" aria-label="Anterior">←</button>
       <div class="pitch-dots" id="pitchDots"></div>

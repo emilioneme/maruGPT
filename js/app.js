@@ -33,19 +33,7 @@
   const getSession = (id) => sessions.find((s) => s.id === id);
   const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
   const THEMES = window.MAMIU_THEMES;
-  const themeEmoji = () => THEMES.current().emoji;
 
-  // Emoji según la ocasión (para la lista y la tarjeta)
-  const OCCASION_EMOJI = [
-    [/navidad|christmas|noche ?buena/i, "🎄"], [/posada/i, "🪅"], [/a[ñn]o nuevo/i, "🎆"],
-    [/halloween|muertos/i, "🎃"], [/boda|wedding|novi/i, "💍"], [/gender|revelaci/i, "👶"],
-    [/baby/i, "🍼"], [/cumple/i, "🎂"], [/madre|mam[aá]/i, "🌷"], [/padre|pap[aá]/i, "👔"],
-    [/graduaci/i, "🎓"], [/aniversario/i, "💞"], [/pascua/i, "🐣"], [/reuni/i, "🏡"],
-  ];
-  function occasionEmoji(text) {
-    for (const [re, e] of OCCASION_EMOJI) if (re.test(text || "")) return e;
-    return "🎉";
-  }
   function relDate(ts) {
     const d = new Date(ts), now = new Date();
     const days = Math.floor((new Date(now.toDateString()) - new Date(d.toDateString())) / 864e5);
@@ -57,8 +45,8 @@
 
   // Ocasiones rápidas de la pantalla de bienvenida
   const STARTERS = [
-    ["🎄", "Navidad"], ["🎃", "Halloween"], ["💍", "Boda"], ["👶", "Gender Reveal"],
-    ["🎂", "Cumpleaños"], ["🎆", "Año Nuevo"], ["🪅", "Posada"], ["🏡", "Reunión casual"],
+    "Navidad", "Halloween", "Boda", "Gender Reveal",
+    "Cumpleaños", "Año Nuevo", "Posada", "Reunión casual",
   ];
 
   // ---------------------------------------------------------------
@@ -79,7 +67,7 @@
     const list = $("sessionList");
     list.innerHTML = "";
     if (!sessions.length) {
-      list.innerHTML = '<div class="sessions-empty"><span>🎈</span>Aún no hay dinámicas.<br/>¡Crea la primera!</div>';
+      list.innerHTML = '<div class="sessions-empty">Aún no hay dinámicas.<br/>¡Crea la primera!</div>';
       return;
     }
     const sorted = [...sessions].sort((a, b) => b.updatedAt - a.updatedAt);
@@ -88,14 +76,12 @@
       el.className = "session" + (s.id === activeId ? " active" : "");
       el.dataset.id = s.id;
       el.innerHTML = `
-        <span class="s-emoji"></span>
         <span class="s-text"><span class="s-title"></span><span class="s-date"></span></span>
         <span class="s-actions">
-          <button data-act="rename" title="Renombrar">✏️</button>
-          <button data-act="delete" title="Borrar">🗑</button>
+          <button data-act="rename" title="Renombrar" aria-label="Renombrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4zM13 7l4 4"/></svg></button>
+          <button data-act="delete" title="Borrar" aria-label="Borrar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg></button>
         </span>`;
       el.querySelector(".s-title").textContent = s.title;
-      el.querySelector(".s-emoji").textContent = occasionEmoji(s.answers?.ocasion || s.title);
       el.querySelector(".s-date").textContent = relDate(s.updatedAt);
       el.addEventListener("click", (e) => {
         const act = e.target.closest("button")?.dataset.act;
@@ -162,7 +148,7 @@
       q.className = "q";
       const inputId = `q_${p.id}`;
       q.innerHTML = `
-        <label for="${inputId}"><span class="q-icon">${p.icon || idx + 1}</span><span class="q-text"></span></label>
+        <label for="${inputId}"><span class="q-icon">${idx + 1}</span><span class="q-text"></span></label>
         ${p.textarea ? `<textarea id="${inputId}" name="${p.id}"></textarea>` : `<input id="${inputId}" name="${p.id}" type="text" />`}
         <div class="chips"></div>`;
       q.querySelector(".q-text").textContent = p.label;
@@ -246,7 +232,7 @@
 
     const filled = Object.values(respuestas).filter(Boolean).length;
     if (!filled) {
-      toast("Contesta al menos una pregunta 🙂");
+      toast("Contesta al menos una pregunta");
       return;
     }
 
@@ -303,7 +289,7 @@
     const el = document.createElement("div");
     el.className = `msg ${m.role === "user" ? "user" : "assistant"}`;
     el.dataset.index = i;
-    el.innerHTML = `<div class="avatar">${themeEmoji()}</div><div class="body"></div>`;
+    el.innerHTML = `<div class="avatar">M</div><div class="body"></div>`;
     const body = el.querySelector(".body");
 
     if (m.role === "user") {
@@ -325,10 +311,8 @@
     const items = PREGUNTAS.filter((p) => a[p.id])
       .map((p) => `<div class="brief-item"><small>${escapeHtml(p.promptLabel)}</small><span>${escapeHtml(a[p.id])}</span></div>`)
       .join("");
-    const em = occasionEmoji(a.ocasion);
     el.innerHTML = `
-      <div class="brief-emoji">${em}</div>
-      <h3>${em} ${escapeHtml(a.ocasion ? "Dinámica de " + a.ocasion : "Nueva dinámica")}</h3>
+      <h3>${escapeHtml(a.ocasion ? "Dinámica de " + a.ocasion : "Nueva dinámica")}</h3>
       <div class="brief-grid">${items}</div>
       <details><summary>Ver Prompt Maestro</summary><pre></pre></details>`;
     el.querySelector("pre").textContent = m.content;
@@ -340,12 +324,12 @@
     wrap.className = "msg-actions";
     if (!m.error) {
       const copy = document.createElement("button");
-      copy.textContent = "📋 Copiar";
+      copy.textContent = "Copiar";
       copy.addEventListener("click", () => copyText(m.content));
       wrap.appendChild(copy);
     }
     const regen = document.createElement("button");
-    regen.textContent = m.error ? "🔄 Reintentar" : "🔄 Regenerar";
+    regen.textContent = m.error ? "Reintentar" : "Regenerar";
     regen.className = "regen";
     regen.addEventListener("click", () => regenerate(i));
     wrap.appendChild(regen);
@@ -444,7 +428,7 @@
         console.error(err);
         if (!msg.content) {
           msg.error = true;
-          msg.content = "⚠️ " + (err.userMessage || "No se pudo conectar. Revisa tu internet e intenta de nuevo.");
+          msg.content = err.userMessage || "No se pudo conectar. Revisa tu internet e intenta de nuevo.";
         } else {
           msg.content += "\n\n_(La respuesta se interrumpió.)_";
         }
@@ -503,7 +487,7 @@
   async function copyText(text) {
     try {
       await navigator.clipboard.writeText(text);
-      toast("Copiado ✅");
+      toast("Copiado");
     } catch {
       const ta = document.createElement("textarea");
       ta.value = text;
@@ -511,7 +495,7 @@
       ta.select();
       document.execCommand("copy");
       ta.remove();
-      toast("Copiado ✅");
+      toast("Copiado");
     }
   }
   let toastTimer;
@@ -610,18 +594,18 @@
       workerUrl: $("workerUrlInput").value.trim(),
       model: $("modelSelect").value,
     };
-    if (mode === "key" && !data.apiKey) { toast("Pega tu API key 🔑"); $("apiKeyInput").focus(); return; }
+    if (mode === "key" && !data.apiKey) { toast("Pega tu API key"); $("apiKeyInput").focus(); return; }
     if (mode === "worker" && !/^https?:\/\/\S+$/i.test(data.workerUrl)) { toast("Pon una URL válida (https://…)"); $("workerUrlInput").focus(); return; }
     localStorage.setItem("mamiu.settings", JSON.stringify(data));
     closeSettings();
-    toast("Configuración guardada ✅");
+    toast("Configuración guardada");
   }
   function updateConnStatus() {
     const s = API.getSettings();
     const el = $("connStatus");
-    if (s.mode === "key") el.textContent = "🔑 Usando tu API key personal (para pruebas).";
-    else if (s.mode === "worker") el.textContent = "🛠️ Usando tu propio Worker (para pruebas).";
-    else el.textContent = "✅ Usando el servidor de MaruEmergencia.";
+    if (s.mode === "key") el.textContent = "Usando tu API key personal (para pruebas).";
+    else if (s.mode === "worker") el.textContent = "Usando tu propio Worker (para pruebas).";
+    else el.textContent = "Usando el servidor de MaruEmergencia.";
   }
 
   // ---------------------------------------------------------------
@@ -647,7 +631,6 @@
       b.style.borderColor = t.id === cur ? t.c.accent : t.c.border;
       b.innerHTML = `
         <div class="tc-preview" style="background: radial-gradient(circle at 75% 20%, ${t.c.accent}66, transparent 60%), radial-gradient(circle at 15% 90%, ${t.c.accent3}55, transparent 55%), ${t.c.main}">
-          <span>${t.emoji}</span>
           <div class="tc-bar"><i style="background:${t.c.accent}"></i><i style="background:${t.c.accent2}"></i><i style="background:${t.c.accent3}"></i></div>
         </div>
         <div class="tc-name"><span>${t.name}</span><span class="tc-check" style="background:linear-gradient(135deg, ${t.c.accent}, ${t.c.accent3}); color:${t.c.on}">✓</span></div>`;
@@ -662,42 +645,19 @@
   function renderStarters() {
     const wrap = $("starters");
     wrap.innerHTML = "";
-    for (const [e, name] of STARTERS) {
+    for (const name of STARTERS) {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "starter";
-      b.innerHTML = `<span>${e}</span>${name}`;
+      b.textContent = name;
       b.addEventListener("click", () => openForm({ ocasion: name }));
       wrap.appendChild(b);
     }
   }
 
-  function renderFloaters() {
-    const wrap = $("floaters");
-    wrap.innerHTML = "";
-    const t = THEMES.current();
-    const n = window.innerWidth < 600 ? 10 : 18;
-    for (let i = 0; i < n; i++) {
-      const f = document.createElement("span");
-      f.className = "floater";
-      f.textContent = t.floaters[i % t.floaters.length];
-      const size = 16 + Math.random() * 26;
-      f.style.left = `${Math.random() * 100}%`;
-      f.style.fontSize = `${size}px`;
-      f.style.animationDuration = `${14 + Math.random() * 16}s`;
-      f.style.animationDelay = `${-Math.random() * 30}s`;
-      f.style.setProperty("--o", (t.dark ? 0.16 : 0.28) + Math.random() * 0.14);
-      f.style.setProperty("--r", `${(Math.random() * 120 - 60).toFixed(0)}deg`);
-      wrap.appendChild(f);
-    }
-  }
-
   function onThemeChange() {
     const t = THEMES.current();
-    document.querySelectorAll(".theme-emoji").forEach((el) => (el.textContent = t.emoji));
     $("themeName").textContent = t.name;
-    document.querySelectorAll(".msg.assistant .avatar").forEach((el) => (el.textContent = t.emoji));
-    renderFloaters();
   }
 
   // ---------------------------------------------------------------
@@ -742,7 +702,7 @@
     renderSidebar();
     showView("welcome");
     closeSettings();
-    toast("Listo, todo borrado 🧹");
+    toast("Listo, todo borrado");
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !window.MAMIU_PITCH.isOpen()) { closeSettings(); closeThemes(); closeSidebar(); }

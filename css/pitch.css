@@ -47,7 +47,6 @@
 .ps-bg .b2 { width: 520px; height: 520px; left: -180px; bottom: -280px; background: var(--accent-3); opacity: .25; }
 :root[data-mode="light"] .ps-bg .b1 { opacity: .2; }
 :root[data-mode="light"] .ps-bg .b2 { opacity: .15; }
-.ps-bg .shark { position: absolute; right: 40px; bottom: 26px; font-size: 30px; opacity: .5; }
 
 /* Diapositiva base */
 .ps {
@@ -77,7 +76,6 @@
 .foot { margin-top: auto; font-size: 24px; color: var(--text-muted); }
 .foot b { color: var(--text); }
 .foot.small { font-size: 16px; }
-.huge-emoji { font-size: 120px; line-height: 1; margin-bottom: 20px; }
 
 /* Animación de entrada */
 .ps .a { opacity: 0; animation: psIn .55s cubic-bezier(.2, .7, .2, 1) forwards; animation-delay: calc(var(--d, 0) * 110ms + 80ms); }
@@ -89,7 +87,6 @@
 .kicker { font-size: 20px; font-weight: 800; letter-spacing: .2em; color: var(--accent-2); margin-bottom: 18px; }
 .cover-title { white-space: nowrap; font-family: var(--font-display); font-size: 112px; line-height: 1; margin: 0 0 24px; font-weight: 700; letter-spacing: -2px; }
 .cover-sub { font-size: 36px; line-height: 1.35; max-width: 860px; margin: 0; color: var(--text); }
-.cover-emojis { font-size: 52px; margin-top: 48px; letter-spacing: 14px; }
 
 /* Tarjetas */
 .card {
@@ -191,9 +188,6 @@
 .pitch-cta:hover { transform: translateY(-3px) scale(1.02); filter: brightness(1.08); }
 
 /* ===== Diapositivas de MaruEmergencia ===== */
-.siren { display: inline-block; -webkit-text-fill-color: initial; animation: siren 1.2s ease-in-out infinite; }
-@keyframes siren { 0%, 100% { transform: rotate(-8deg) scale(1); } 50% { transform: rotate(8deg) scale(1.08); filter: drop-shadow(0 0 24px #ef4444); } }
-
 .ps-split { flex-direction: row; align-items: center; gap: 56px; }
 .split-text { flex: 1.1; }
 .split-text h2 { margin-bottom: 24px; }
@@ -210,8 +204,10 @@
 .meme-cap { order: -1; }
 .meme img { display: block; width: 100%; height: 380px; object-fit: cover; }
 .meme img + .meme-fallback { display: none; }
-.meme-fallback { display: grid; grid-template-columns: 1fr 1fr; height: 380px; background: #f5f5f5; }
-.meme-fallback span { display: grid; place-items: center; font-size: 110px; border: 2px solid #ddd; }
+.meme-fallback {
+  display: grid; place-items: center; height: 380px; background: #f5f5f5; color: #111;
+  font-family: Impact, "Anton", "Arial Black", sans-serif; font-size: 100px; line-height: 1;
+}
 .meme-cap {
   background: #000; text-align: center; padding: 12px 10px 10px;
   font-family: Impact, "Anton", "Arial Black", sans-serif; font-size: 40px; color: #fff; letter-spacing: 1px; line-height: 1.1;
@@ -232,17 +228,15 @@
   padding: 26px 34px; border-radius: 28px;
   background: var(--accent-soft); border: 2px solid var(--accent-line);
 }
-.trophy span { font-size: 84px; line-height: 1; animation: float 3s ease-in-out infinite; }
+.trophy > span { font-family: var(--font-display); font-weight: 700; font-size: 84px; line-height: 1; }
 .trophy p { margin: 0; font-size: 28px; line-height: 1.45; color: var(--text-muted); }
 .trophy b { font-size: 34px; }
 
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 34px; }
 .grid3 .card { padding: 32px 30px; }
-.grid3 .card span { font-size: 70px; }
 .grid3 .card b { font-size: 30px; line-height: 1.25; }
 
 /* Les presento */
-.reveal-siren { font-size: 140px; line-height: 1; animation: siren 1s ease-in-out infinite; margin: 10px 0; }
 .reveal-title { white-space: nowrap; font-family: var(--font-display); font-size: 118px; line-height: 1; margin: 0 0 10px; font-weight: 700; letter-spacing: -2px; }
 .ps-reveal .ps-bg .b1 { animation: flash 1s ease-in-out infinite; }
 @keyframes flash { 50% { opacity: .55; } }
@@ -286,7 +280,7 @@
   font-size: 21px; font-weight: 600; padding: 14px 20px; border-radius: 18px;
   background: color-mix(in srgb, var(--bg-elev) 85%, transparent); border: 1px solid var(--border);
 }
-.qm span { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; font-size: 22px; border-radius: 13px; background: var(--grad); }
+.qm span { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; font-size: 22px; border-radius: 13px; background: var(--grad); color: var(--on-accent); }
 
 /* Nota */
 .note-card {
@@ -314,9 +308,10 @@
   box-shadow: 0 24px 60px -20px rgba(0,0,0,.5);
 }
 .cm-head { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; margin-bottom: 14px; }
-.cm-head span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--accent-soft); border: 1px solid var(--accent-line); font-size: 24px; }
+.cm-head span { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: var(--grad); color: var(--on-accent); font-family: var(--font-display); font-size: 24px; }
 .chat-mock p { font-size: 25px; margin: 0 0 12px; }
 .chat-mock ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 23px; }
+.chat-mock li::before { content: "✓"; margin-right: 12px; color: var(--accent-2); font-weight: 800; }
 
 /* ===== Celular: sin barra, solo flechas flotantes ===== */
 .pitch-rotate { display: none; }
