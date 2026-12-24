@@ -188,6 +188,8 @@
 .reveal-sub { font-size: 34px; line-height: 1.4; color: var(--text-muted); margin: 14px 0 0; }
 .reveal-sub b { color: var(--text); }
 
+.party { width: 220px; height: 200px; margin-top: 26px; object-fit: cover; object-position: 50% 80%; border-radius: 12px; border: 1px solid var(--border); }
+
 /* Portada y cierre */
 .giant { white-space: nowrap; font-family: var(--font-display); font-size: 132px; line-height: 1.05; margin: 0; font-weight: 700; letter-spacing: -2px; }
 .giant-sub { font-size: 48px; color: var(--text-muted); margin: 26px 0 6px; }
@@ -266,6 +268,7 @@
 
 /* Link */
 .qr { width: 350px; height: 350px; border-radius: 14px; border: 1px solid var(--border); }
+.qr.small { width: 240px; height: 240px; margin-top: 26px; }
 .qr-link { margin-top: 18px; font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--text); }
 .qr-link + .sub { margin-top: 8px; }
 

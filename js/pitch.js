@@ -84,6 +84,7 @@
         <h1 class="reveal-title a" style="--d:3"><span class="pg">MaruEmergencia</span></h1>
         <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Maru…</p>
         <p class="reveal-sub a" style="--d:16"><b>o Maru está muy cruda para planear la dinámica.</b></p>
+        <img class="party a" style="--d:22" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
       </div>`,
 
     // 6. Escenario
@@ -153,6 +154,7 @@
         <h1 class="reveal-title a"><span class="pg">MaruEmergencia</span></h1>
         <p class="reveal-sub a" style="--d:5">Para cuando les hace falta una Maru…</p>
         <p class="reveal-sub a" style="--d:12"><b>o Maru está muy cruda.</b></p>
+        <img class="party a" style="--d:18" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
       </div>`,
 
     // 12. La inversión
@@ -189,6 +191,7 @@
         <h1 class="giant a">¿Qué dicen, Sharks?</h1>
         <h2 class="big a" style="--d:8"><span class="pg">¿Se unen?</span></h2>
         <button class="pitch-cta a" style="--d:12" data-action="try">Probar MaruEmergencia</button>
+        <img class="qr small a" style="--d:16" src="assets/pitch/qr.svg" alt="Código QR de ${LINK_TEXT}" />
       </div>`,
   ];
 
