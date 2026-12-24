@@ -92,26 +92,38 @@
           <div class="countdown a" style="--d:1"><b>3</b><small>DÍAS</small></div>
           <div class="scen-text">
             <p class="lead a" style="--d:2">Están a 3 días de un evento importantísimo:</p>
-            <h2 class="a" style="--d:3">La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
-            <p class="lead a" style="--d:4">Pero se les olvidó por completo hacer una dinámica que haga resaltar el día.</p>
+            <h2 class="a" style="--d:5">La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
           </div>
         </div>
-        <div class="scen-foot">
-          <img class="scen-photo a" style="--d:5" src="assets/pitch/primera-comunion.jpg" alt="Miguel, Tarek y Lorenzo" />
-          <div class="yabailo a" style="--d:8">¡Ya bailó!</div>
+        <img class="scen-photo a" style="--d:9" src="assets/pitch/primera-comunion.jpg" alt="Miguel, Tarek y Lorenzo" />
+      </div>`,
+
+    // 7. Pero estabas muy ocupado/a
+    () => `
+      <div class="ps">
+        <div class="tag a">PERO…</div>
+        <h2 class="a" style="--d:1">Estabas muy ocupado/a con:</h2>
+        <div class="busy">
+          ${["los invitados", "las mesas", "la barra de dulces", "la comida"]
+            .map((t, i) => `<div class="card a" style="--d:${i * 5 + 5}"><b>${t}</b></div>`).join("")}
+        </div>
+        <div class="lice a" style="--d:30">
+          <p>Aparte, tienes el presentimiento de que <b>Joach y Alonso tienen piojos</b>, porque se rascan mucho la cabeza.</p>
         </div>
       </div>`,
 
-    // 7. El link
+    // 8. Pero recuerda que tienes a MARIA EMERGENCIAS
     () => `
-      <div class="ps ps-center">
-        <p class="ask-small a">Pero recuerdan que tienen a</p>
-        <h1 class="reveal-title a" style="--d:3"><span class="pg">MARIA EMERGENCIAS</span></h1>
-        <div class="slide-logo logo-img a" style="--d:8"></div>
-        <a class="qr-link a" style="--d:12" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
+      <div class="ps ps-center ps-remember">
+        <p class="lead a">No tienes tiempo para curarles los piojos y estás muy estresada…</p>
+        <div class="yabailo a" style="--d:9">¡Ya bailó!</div>
+        <p class="ask-small a" style="--d:22">Pero recuerda que tienes a</p>
+        <h1 class="reveal-title a" style="--d:26"><span class="pg">MARIA EMERGENCIAS</span></h1>
+        <div class="slide-logo logo-img a" style="--d:31"></div>
+        <a class="qr-link a" style="--d:35" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
       </div>`,
 
-    // 8. Las preguntas
+    // 9. Las preguntas
     () => `
       <div class="ps">
         <div class="tag a">PASO 1</div>
@@ -122,7 +134,7 @@
         </div>
       </div>`,
 
-    // 9. La nota
+    // 10. La nota
     () => `
       <div class="ps">
         <div class="tag a">PASO 2</div>
@@ -134,7 +146,7 @@
         <div class="note-btn a" style="--d:4">Crear dinámica</div>
       </div>`,
 
-    // 10. ¡Listo!
+    // 11. ¡Listo!
     () => `
       <div class="ps ps-split">
         <div class="split-text">
@@ -144,7 +156,7 @@
         ${chatMock(2)}
       </div>`,
 
-    // 11. MariaEmergencias otra vez
+    // 12. MariaEmergencias otra vez
     () => `
       <div class="ps ps-center">
         <h1 class="reveal-title a"><span class="pg">MariaEmergencias</span></h1>
@@ -153,7 +165,7 @@
         <img class="party a" style="--d:18" src="assets/pitch/cruda.jpg" alt="Mamiu cruda" />
       </div>`,
 
-    // 12. La inversión
+    // 13. La inversión
     () => `
       <div class="ps ps-center">
         <p class="ask-small a">Hoy vengo por una pequeña inversión de</p>
@@ -161,7 +173,7 @@
         <p class="lead a" style="--d:12">por el <b class="pct pg">10%</b> de <b>MariaEmergencias</b>.</p>
       </div>`,
 
-    // 13. ¿Por qué esta inversión?
+    // 14. ¿Por qué esta inversión?
     () => `
       <div class="ps ps-future">
         <div class="tag a">EL FUTURO</div>
@@ -181,7 +193,7 @@
         <p class="future-note a" style="--d:38">Con su dinero, el día de mañana <b>ni siquiera le tendremos que escribir</b> a MariaEmergencias: simplemente estará en nuestros chats, trabajando constantemente.</p>
       </div>`,
 
-    // 14. Cierre
+    // 15. Cierre
     () => `
       <div class="ps ps-center">
         <h1 class="giant a">¿Qué dicen, Sharks?</h1>
