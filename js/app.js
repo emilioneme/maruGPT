@@ -289,7 +289,7 @@
     const el = document.createElement("div");
     el.className = `msg ${m.role === "user" ? "user" : "assistant"}`;
     el.dataset.index = i;
-    el.innerHTML = `<div class="avatar">M</div><div class="body"></div>`;
+    el.innerHTML = `<div class="avatar logo-img"></div><div class="body"></div>`;
     const body = el.querySelector(".body");
 
     if (m.role === "user") {

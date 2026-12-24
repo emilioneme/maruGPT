@@ -5,8 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>MaruEmergencia</title>
   <meta name="description" content="MaruEmergencia — para Maru, y para todos a los que nos hace falta una Maru. Crea dinámicas familiares divertidas." />
-  <meta name="theme-color" content="#170b29" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='13' fill='%23a855f7'/><path d='M27 72V30l23 26 23-26v42' fill='none' stroke='%23ffffff' stroke-width='11' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+  <meta name="theme-color" content="#f7f7f8" />
+  <link rel="icon" type="image/png" href="assets/logo-icon.png" />
+  <link rel="apple-touch-icon" href="assets/logo-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -20,7 +21,7 @@
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-header">
         <div class="brand">
-          <span class="brand-logo" aria-hidden="true">M</span>
+          <span class="brand-logo logo-img" aria-hidden="true"></span>
           <span class="brand-name">MaruEmergencia</span>
         </div>
         <button class="icon-btn only-mobile" id="closeSidebar" aria-label="Cerrar menú">✕</button>
@@ -44,6 +45,7 @@
 
     <!-- ============ MAIN ============ -->
     <main class="main">
+      <canvas class="snow hidden" id="snow" aria-hidden="true"></canvas>
       <header class="topbar">
         <button class="icon-btn only-mobile" id="openSidebar" aria-label="Abrir menú">☰</button>
         <h1 class="topbar-title" id="topbarTitle">MaruEmergencia</h1>
@@ -56,6 +58,7 @@
       <!-- Vista: bienvenida -->
       <section class="view welcome" id="welcomeView">
         <div class="welcome-inner">
+          <div class="hero-logo logo-img" role="img" aria-label="Logo de MaruEmergencia"></div>
           <h2 class="hero-title">¿Qué dinámica <span class="grad">armamos hoy</span>?</h2>
           <p class="hero-sub">Soy <b>MaruEmergencia</b>. Contesta unas preguntas y te ayudo a planear una dinámica familiar divertida, a la medida de tu familia y tu ocasión.</p>
           <button class="primary-btn big" id="welcomeNewBtn">Crear Nueva Dinámica</button>
@@ -211,6 +214,7 @@
   <script src="js/markdown.js"></script>
   <script src="js/api.js"></script>
   <script src="js/pitch.js"></script>
+  <script src="js/snow.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

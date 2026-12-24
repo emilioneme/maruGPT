@@ -23,8 +23,10 @@ js/prompt.js        Prompt Maestro, ejemplos de dinámicas y preguntas
 js/api.js           Conexión con el LLM (streaming)
 js/markdown.js      Renderizador de Markdown
 js/app.js           Lógica de la interfaz
-js/themes.js        Temas de colores (11 paletas)
+js/themes.js        Temas de colores (12 paletas; "Nieve" es el default)
+js/snow.js          Nieve que cae en el fondo
 js/pitch.js         Diapositivas del Shark Tank Pitch
+assets/             Logo y fotos
 img/                Imágenes del pitch (sorprendidos.jpg = meme de la diapositiva 2)
 worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Pages)
 ```

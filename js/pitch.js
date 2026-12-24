@@ -133,7 +133,7 @@
           <p class="lead a" style="--d:1"><b>MaruEmergencia</b> les soluciona el problema, y de ahora en adelante <b>no se tienen que volver a preocupar.</b></p>
         </div>
         <div class="chat-mock a" style="--d:2">
-          <div class="cm-head"><span>M</span> MaruEmergencia</div>
+          <div class="cm-head"><span class="logo-img"></span> MaruEmergencia</div>
           <p><b>¡Tranquilo, aquí está tu plan para el domingo!</b></p>
           <ul>
             <li>Dinámica lista para todas las edades</li>

@@ -2,9 +2,14 @@
 //  MaruEmergencia — Temas de colores
 // ===================================================================
 //  Cada tema define su paleta de colores (variables CSS).
+//  `snow` (opcional) es el color de la nieve que cae en el fondo.
 // ===================================================================
 (function () {
   const THEMES = [
+    {
+      id: "nieve", name: "Nieve", dark: false, snow: "168, 190, 216",
+      c: { bg: "#f7f7f8", main: "#ffffff", elev: "#ffffff", elev2: "#ececf0", border: "#dfdfe5", text: "#1f2023", muted: "#686a73", accent: "#26272b", accent2: "#4a4d57", accent3: "#4a4d57", on: "#ffffff" },
+    },
     {
       id: "morado", name: "Morado", dark: true,
       c: { bg: "#170b29", main: "#1f1035", elev: "#2a1747", elev2: "#382160", border: "#46306e", text: "#f5efff", muted: "#b9a8d9", accent: "#a855f7", accent2: "#c084fc", accent3: "#ec4899", on: "#ffffff" },
@@ -51,8 +56,17 @@
     },
   ];
 
-  const KEY = "mamiu.theme";
-  const DEFAULT = "morado";
+  const KEY = "mamiu.theme.elegido";
+  const DEFAULT = "nieve";
+
+  // Antes el tema se guardaba aunque nadie lo eligiera, así que "morado"
+  // (el default anterior) no cuenta como elección; los demás sí se respetan.
+  const OLD_KEY = "mamiu.theme";
+  const old = localStorage.getItem(OLD_KEY);
+  if (old) {
+    if (old !== "morado" && !localStorage.getItem(KEY)) localStorage.setItem(KEY, old);
+    localStorage.removeItem(OLD_KEY);
+  }
 
   function get(id) {
     return THEMES.find((t) => t.id === id) || THEMES[0];
@@ -62,8 +76,7 @@
     return get(localStorage.getItem(KEY) || DEFAULT);
   }
 
-  function apply(id) {
-    const t = get(id);
+  function paint(t) {
     const r = document.documentElement;
     const map = {
       bg: "--bg", main: "--bg-main", elev: "--bg-elev", elev2: "--bg-elev-2", border: "--border",
@@ -74,17 +87,18 @@
     r.dataset.mode = t.dark ? "dark" : "light";
     const meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", t.c.bg);
-    const icon = document.querySelector('link[rel="icon"]');
-    if (icon) icon.href = "data:image/svg+xml," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="13" fill="${t.c.accent}"/><path d="M27 72V30l23 26 23-26v42" fill="none" stroke="${t.c.on}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>`
-    );
-    localStorage.setItem(KEY, t.id);
     document.dispatchEvent(new CustomEvent("mamiu:theme", { detail: t }));
+  }
+
+  function apply(id) {
+    const t = get(id);
+    localStorage.setItem(KEY, t.id);
+    paint(t);
     return t;
   }
 
   // Aplicar lo antes posible para evitar parpadeo
-  apply(current().id);
+  paint(current());
 
   window.MAMIU_THEMES = { THEMES, get, current, apply };
 })();
