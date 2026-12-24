@@ -27,7 +27,7 @@ js/themes.js        Temas de colores (12 paletas; "Nieve" es el default)
 js/snow.js          Nieve que cae en el fondo
 js/pitch.js         Diapositivas del Shark Tank Pitch
 assets/             Logo y fotos
-img/                Imágenes del pitch (sorprendidos.jpg = meme de la diapositiva 2)
+assets/pitch/       Fotos ligeras para el pitch (falta assets/primera-comunion.png)
 worker/worker.js    Código del proxy para Cloudflare Workers (no se usa en Pages)
 ```
 

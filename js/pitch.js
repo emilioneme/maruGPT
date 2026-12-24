@@ -11,74 +11,72 @@
   const LINK = "https://www.emilioneme.com/maruGPT/";
   const LINK_TEXT = "www.emilioneme.com/maruGPT/";
 
+  // Fotos de "¿Quién es Maru?": [archivo en assets/pitch, título, encuadre]
+  const ROLES = [
+    ["mama", "Mamá", "50% 20%"],
+    ["esposa", "Esposa", "100% 30%"],
+    ["hermana", "Hermana", "50% 20%"],
+    ["hermana", "Hija", "50% 20%"],
+    ["fiesta", "Prima", "50% 25%"],
+    ["business-woman", "Business woman", "50% 5%"],
+    ["fiesta", "Alma de la fiesta", "50% 25%"],
+  ];
+
   const SLIDES = [
     // 1. Portada
     () => `
-      <div class="ps ps-cover">
-        <div class="kicker a">SHARK TANK NEXTLALPAN</div>
-        <h1 class="cover-title a" style="--d:1"><span class="pg">MaruEmergencia</span></h1>
-        <p class="cover-sub a" style="--d:2">Un producto para Maru, y para todos a los que nos hace falta una Maru.</p>
-      </div>`,
-
-    // 2. Hola Sharks + meme
-    () => `
-      <div class="ps ps-split">
-        <div class="split-text">
-          <h2 class="a">Hola, Sharks.</h2>
-          <p class="lead a" style="--d:1">Hoy vengo por <b class="pg">TODOS sus regalos</b>, a cambio del <b class="pg">100%</b> de la siguiente dinámica familiar.</p>
-        </div>
-        <div class="meme a" style="--d:2">
-          <img src="img/sorprendidos.jpg" alt="Caras de sorprendidos" onerror="this.remove()" />
-          <div class="meme-fallback">¿¡QUÉ!?</div>
-          <div class="meme-cap">LOS SHARKS AHORITA:</div>
-        </div>
-      </div>`,
-
-    // 3. Sí, escucharon bien
-    () => `
       <div class="ps ps-center">
-        <p class="ask-small a">Sí, escucharon bien…</p>
-        <div class="mega a" style="--d:1"><span class="pg">100%</span></div>
-        <h2 class="a" style="--d:2">de la próxima Navidad.</h2>
-        <p class="lead a" style="--d:3">Esto es porque les vengo a presentar <b>un producto increíble.</b></p>
+        <h1 class="giant a">¡Hola, Sharks!</h1>
+        <p class="giant-sub a" style="--d:6">Les presento</p>
+        <h1 class="giant a" style="--d:9"><span class="pg">¡MaruEmergencia!</span></h1>
       </div>`,
 
-    // 4. ¿Quién es Maru?
+    // 2. ¿Quién es Maru? (las fotos aparecen una por una)
     () => `
-      <div class="ps">
+      <div class="ps ps-who">
         <div class="tag a">PRIMERO QUE NADA…</div>
         <h2 class="a" style="--d:1">¿Quién es Maru?</h2>
-        <div class="roles">
-          ${["Mamá", "Esposa", "Business woman", "Alma de la fiesta", "…y muchas cosas más"]
-            .map((t, i) => `<span class="a" style="--d:${i + 2}">${t}</span>`).join("")}
-        </div>
-        <div class="trophy a" style="--d:7">
-          <span class="pg">#1</span>
-          <p>Pero lo más importante, y toda la familia lo sabe:<br/>es la <b class="pg">Number 1 Planner</b> de dinámicas familiares.</p>
+        <div class="who">
+          ${ROLES.map(([img, t, pos], i) => `<figure class="a" style="--d:${8 + i * 8}"><img src="assets/pitch/${img}.jpg" alt="" style="object-position:${pos}" /><figcaption>${t}</figcaption></figure>`).join("")}
         </div>
       </div>`,
 
-    // 5. El problema
+    // 3. Pero… (con suspenso)
+    () => `
+      <div class="ps ps-center">
+        <div class="mega pero a">Pero…</div>
+        <p class="mas"><span class="a" style="--d:13">lo</span> ${[0, 1, 2, 3, 4].map((i) => `<b class="a" style="--d:${16 + i * 5}; font-size:${34 + i * 9}px">más</b>`).join(" ")} <span class="a" style="--d:42">importante</span></p>
+        <p class="lead a" style="--d:54">no es ninguna de esas cosas.</p>
+        <h2 class="punch a" style="--d:72">Es que sin ella <span class="pg">no hay dinámicas familiares.</span></h2>
+      </div>`,
+
+    // 4. El problema
     () => `
       <div class="ps">
         <div class="tag a">EL PROBLEMA</div>
         <h2 class="a" style="--d:1">¿Qué haríamos sin una Maru?</h2>
         <p class="lead a" style="--d:2">¿Qué pasa si nuestra Number 1 Planner…</p>
-        <div class="grid3">
+        <div class="problems">
           ${["…se enferma?", "…está cansada?", "…está ocupada con sus otras 100 obligaciones?"]
-            .map((t, i) => `<div class="card a" style="--d:${i + 3}"><b>${t}</b></div>`).join("")}
+            .map((t, i) => `<div class="card a" style="--d:${i * 4 + 3}"><b>${t}</b></div>`).join("")}
+          <div class="card common a" style="--d:20">
+            <img src="assets/pitch/cruda.jpg" alt="" />
+            <small>El caso más común:</small>
+            <b>¡está crudísima!</b>
+          </div>
         </div>
       </div>`,
 
-    // 6. Les presento
+    // 5. Les presento
     () => `
-      <div class="ps ps-center ps-reveal">
+      <div class="ps ps-center">
         <p class="ask-small a">Les presento…</p>
         <h1 class="reveal-title a" style="--d:3"><span class="pg">MaruEmergencia</span></h1>
-        <p class="sub a" style="--d:4">Para cuando hace falta una Maru.</p>
+        <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Maru…</p>
+        <p class="reveal-sub a" style="--d:16"><b>o Maru está muy cruda para planear la dinámica.</b></p>
       </div>`,
 
-    // 7. Escenario
+    // 6. Escenario
     () => `
       <div class="ps">
         <div class="tag a">IMAGÍNENSE ESTO</div>
@@ -89,11 +87,12 @@
             <h2 class="a" style="--d:3">La Primera Comunión de Miguel, Tarek y Lorenzo</h2>
             <p class="lead a" style="--d:4">Pero se les olvidó por completo hacer una dinámica que haga resaltar el día.</p>
           </div>
+          <img class="scen-photo a" style="--d:5" src="assets/primera-comunion.png" alt="Primera Comunión" onerror="this.remove()" />
         </div>
         <div class="yabailo a" style="--d:6">¡Ya bailó!</div>
       </div>`,
 
-    // 8. El link
+    // 7. El link
     () => `
       <div class="ps ps-center">
         <p class="lead a">Pero recuerdan que tienen <b class="pg">MaruEmergencia</b></p>
@@ -102,7 +101,7 @@
         <p class="sub a" style="--d:3">(o abran el link que acabo de mandar al chat)</p>
       </div>`,
 
-    // 9. Las preguntas
+    // 8. Las preguntas
     () => `
       <div class="ps">
         <div class="tag a">PASO 1</div>
@@ -113,7 +112,7 @@
         </div>
       </div>`,
 
-    // 10. La nota
+    // 9. La nota
     () => `
       <div class="ps">
         <div class="tag a">PASO 2</div>
@@ -125,7 +124,7 @@
         <div class="note-btn a" style="--d:4">Crear dinámica</div>
       </div>`,
 
-    // 11. ¡Listo!
+    // 10. ¡Listo!
     () => `
       <div class="ps ps-split">
         <div class="split-text">
@@ -144,12 +143,48 @@
         </div>
       </div>`,
 
-    // 12. Cierre
+    // 11. MaruEmergencia otra vez
     () => `
       <div class="ps ps-center">
-        <h2 class="big a" style="--d:1">¿Qué dicen, Sharks?</h2>
-        <p class="lead a" style="--d:2">¿Todos sus regalos son míos?</p>
-        <button class="pitch-cta a" style="--d:3" data-action="try">Probar MaruEmergencia</button>
+        <h1 class="reveal-title a"><span class="pg">MaruEmergencia</span></h1>
+        <p class="reveal-sub a" style="--d:5">Para cuando les hace falta una Maru…</p>
+        <p class="reveal-sub a" style="--d:12"><b>o Maru está muy cruda.</b></p>
+      </div>`,
+
+    // 12. La inversión
+    () => `
+      <div class="ps ps-center">
+        <p class="ask-small a">Hoy vengo por una pequeña inversión de</p>
+        <div class="mega money a" style="--d:6"><span class="pg">100 millones</span></div>
+        <h2 class="a" style="--d:12">de pesos venezolanos</h2>
+        <p class="lead a" style="--d:18">por el <b class="pct pg">10%</b> de <b>MaruEmergencia</b>.</p>
+      </div>`,
+
+    // 13. ¿Por qué esta inversión?
+    () => `
+      <div class="ps">
+        <div class="tag a">EL FUTURO</div>
+        <h2 class="a" style="--d:1">¿Por qué esta inversión?</h2>
+        <div class="future">
+          <div class="card a" style="--d:4">
+            <small>HOY</small>
+            <b>Un chat al que solo le escribes.</b>
+          </div>
+          <div class="future-arrow a" style="--d:9">→</div>
+          <div class="card next a" style="--d:12">
+            <small>EN UN FUTURO</small>
+            <b>Va a estar en nuestros chats, asegurándose de que llenemos nuestro wishlist de Secret Santa.</b>
+            <div class="bubble a" style="--d:20"><span class="logo-img"></span><p><b>MaruEmergencia</b>¿Ya llenaron su wishlist de Secret Santa?</p></div>
+          </div>
+        </div>
+      </div>`,
+
+    // 14. Cierre
+    () => `
+      <div class="ps ps-center">
+        <h1 class="giant a">¿Qué dicen, Sharks?</h1>
+        <h2 class="big a" style="--d:8"><span class="pg">¿Se unen?</span></h2>
+        <button class="pitch-cta a" style="--d:12" data-action="try">Probar MaruEmergencia</button>
       </div>`,
   ];
 
@@ -189,6 +224,8 @@
 
   function open(startAt = 0) {
     idx = startAt;
+    // Precargar las fotos para que no aparezcan a medias
+    [...ROLES.map((r) => r[0]), "cruda"].forEach((n) => { new Image().src = `assets/pitch/${n}.jpg`; });
     const dots = $("pitchDots");
     dots.innerHTML = SLIDES.map((_, i) => `<button aria-label="Diapositiva ${i + 1}"></button>`).join("");
     dots.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => go(i)));
