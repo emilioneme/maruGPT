@@ -245,8 +245,9 @@
 .busy { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
 .busy .card { min-height: 150px; align-items: center; justify-content: center; text-align: center; }
 .busy .card b { font-size: 30px; line-height: 1.2; }
-.lice { margin-top: 32px; padding: 30px 36px; border-radius: 14px; background: var(--accent-soft); border: 2px solid var(--accent); }
+.lice { margin-top: 20px; padding: 24px 36px; border-radius: 14px; background: var(--accent-soft); border: 2px solid var(--accent); }
 .lice p { margin: 0; font-size: 34px; line-height: 1.4; color: var(--text-muted); }
+.lice + .yabailo { margin-top: 20px; }
 .lice b { color: var(--text); }
 
 /* Escenario */
@@ -274,10 +275,10 @@
 
 /* Link */
 .qr { width: 240px; height: 240px; margin-top: 26px; border-radius: 14px; border: 1px solid var(--border); }
-.slide-logo { width: 220px; height: 220px; margin: 14px 0 18px; border-radius: 28px; box-shadow: var(--shadow); }
+.slide-logo { width: 280px; height: 280px; margin: 14px 0 18px; border-radius: 28px; box-shadow: var(--shadow); }
 .ps-remember { padding: 36px 72px; }
 .ps-remember .lead { max-width: none; }
-.ps-remember .yabailo { align-self: center; margin: 16px 0 26px; }
+.ps-remember .ask-small { margin-top: 24px; }
 .qr-link { font-size: 26px; font-weight: 600; color: var(--text-muted); }
 
 /* Preguntas */

@@ -110,17 +110,17 @@
         <div class="lice a" style="--d:30">
           <p>Aparte, tienes el presentimiento de que <b>Joach y Alonso tienen piojos</b>, porque se rascan mucho la cabeza.</p>
         </div>
+        <div class="yabailo a" style="--d:44">¡Ya bailó!</div>
       </div>`,
 
     // 8. Pero recuerda que tienes a MARIA EMERGENCIAS
     () => `
       <div class="ps ps-center ps-remember">
         <p class="lead a">No tienes tiempo para curarles los piojos y estás muy estresada…</p>
-        <div class="yabailo a" style="--d:9">¡Ya bailó!</div>
-        <p class="ask-small a" style="--d:22">Pero recuerda que tienes a</p>
-        <h1 class="reveal-title a" style="--d:26"><span class="pg">MARIA EMERGENCIAS</span></h1>
-        <div class="slide-logo logo-img a" style="--d:31"></div>
-        <a class="qr-link a" style="--d:35" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
+        <p class="ask-small a" style="--d:12">Pero recuerda que tienes a</p>
+        <h1 class="reveal-title a" style="--d:16"><span class="pg">MARIA EMERGENCIAS</span></h1>
+        <div class="slide-logo logo-img a" style="--d:21"></div>
+        <a class="qr-link a" style="--d:25" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
       </div>`,
 
     // 9. Las preguntas
