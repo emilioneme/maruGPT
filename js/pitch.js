@@ -76,14 +76,12 @@
         </div>
       </div>`,
 
-    // 5. Les presento
+    // 5. Entra: MariaEmergencias
     () => `
       <div class="ps ps-center">
-        <p class="ask-small a">Les presento…</p>
+        <p class="giant-sub a">Entra:</p>
         <h1 class="reveal-title a" style="--d:3"><span class="pg">MariaEmergencias</span></h1>
-        <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Mamiu…</p>
-        <p class="reveal-sub a" style="--d:16"><b>o Mamiu está muy cruda para planear la dinámica.</b></p>
-        <img class="party a" style="--d:22" src="assets/pitch/cruda.jpg" alt="Mamiu cruda" />
+        <p class="reveal-sub a" style="--d:12"><b>Ya nunca más se van a tener que preocupar en su vida.</b></p>
       </div>`,
 
     // 6. Escenario
