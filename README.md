@@ -1,4 +1,4 @@
-# MaruEmergencia
+# MariaEmergencias
 
 Un asistente tipo ChatGPT (pero morado) para **crear dinámicas familiares divertidas**.
 Sitio 100% estático: HTML + CSS + JavaScript, hospedado en GitHub Pages. Usa modelos de [OpenRouter](https://openrouter.ai).
@@ -8,7 +8,7 @@ Sitio 100% estático: HTML + CSS + JavaScript, hospedado en GitHub Pages. Usa mo
 1. Le picas a **Crear Nueva Dinámica**.
 2. Contestas unas preguntas (cuántas personas, ocasión, tipo de experiencia, edades, lugar, notas). Puedes escribir o tocar las sugerencias.
 3. Se crea una sesión nueva y se manda el **Prompt Maestro** con tus respuestas y ejemplos de dinámicas pasadas.
-4. Platicas con MaruEmergencia para afinar la dinámica.
+4. Platicas con MariaEmergencias para afinar la dinámica.
 
 Las sesiones se guardan en el navegador (`localStorage`); cada persona ve las suyas.
 

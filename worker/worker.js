@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Cloudflare Worker (proxy hacia OpenRouter)
+//  MariaEmergencias — Cloudflare Worker (proxy hacia OpenRouter)
 // ===================================================================
 //  Este código NO se sirve en GitHub Pages: se copia y pega en
 //  Cloudflare Workers. La API key vive en Cloudflare como secreto
@@ -62,7 +62,7 @@ export default {
         Authorization: `Bearer ${env.OPENROUTER_KEY}`,
         "Content-Type": "application/json",
         "HTTP-Referer": origin,
-        "X-Title": "MaruEmergencia",
+        "X-Title": "MariaEmergencias",
       },
       body: JSON.stringify({
         model,

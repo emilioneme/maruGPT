@@ -1,5 +1,5 @@
 /* ===================================================================
-   MaruEmergencia — Shark Tank Pitch (modo presentación)
+   MariaEmergencias — Shark Tank Pitch (modo presentación)
    El escenario mide 1280×720 y se escala para caber en la pantalla.
    =================================================================== */
 .pitch {
@@ -173,7 +173,7 @@
 }
 .pitch-cta:hover { transform: translateY(-3px) scale(1.02); filter: brightness(1.08); }
 
-/* ===== Diapositivas de MaruEmergencia ===== */
+/* ===== Diapositivas de MariaEmergencias ===== */
 .ps-split { flex-direction: row; align-items: center; gap: 56px; }
 .split-text { flex: 1.1; }
 .split-text h2 { margin-bottom: 24px; }
@@ -207,14 +207,13 @@
 /* Pero… */
 .mega.pero { font-size: 170px; }
 .mas { font-size: 40px; line-height: 1.2; color: var(--text-muted); margin: 10px 0 18px; }
-.mas .a { display: inline-block; color: var(--text); }
-.ps-center .punch { font-size: 58px; margin: 34px 0 0; }
+.ps-center .punch { font-size: 108px; margin: 14px 0 0; white-space: nowrap; }
 .mega.cien { font-size: 165px; white-space: nowrap; }
 .pct { font-size: 60px; font-family: var(--font-display); }
 
 /* El problema */
 .ps h2.long { font-size: 44px; margin-bottom: 18px; text-wrap: balance; }
-.problems { display: grid; grid-template-columns: repeat(3, 1fr) 1.25fr; gap: 18px; margin-top: 30px; }
+.problems { display: grid; grid-template-columns: 1fr 1fr 1.25fr 1.25fr; gap: 18px; margin-top: 30px; }
 .problems .card { padding: 24px; }
 .problems .card b { line-height: 1.25; }
 .problems .common { background: var(--accent-soft); border: 2px solid var(--accent); }
@@ -267,10 +266,9 @@
 }
 
 /* Link */
-.qr { width: 350px; height: 350px; border-radius: 14px; border: 1px solid var(--border); }
-.qr.small { width: 240px; height: 240px; margin-top: 26px; }
-.qr-link { margin-top: 18px; font-family: var(--font-display); font-size: 34px; font-weight: 600; color: var(--text); }
-.qr-link + .sub { margin-top: 8px; }
+.qr { width: 240px; height: 240px; margin-top: 26px; border-radius: 14px; border: 1px solid var(--border); }
+.slide-logo { width: 300px; height: 300px; margin: 20px 0 26px; border-radius: 28px; box-shadow: var(--shadow); }
+.qr-link { font-size: 26px; font-weight: 600; color: var(--text-muted); }
 
 /* Preguntas */
 .qmock { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 30px; }

@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Lógica de la app
+//  MariaEmergencias — Lógica de la app
 // ===================================================================
 (function () {
   const { PREGUNTAS, construirPromptMaestro } = window.MAMIU_PROMPT;
@@ -57,7 +57,7 @@
     $("formView").classList.toggle("hidden", name !== "form");
     $("chatView").classList.toggle("hidden", name !== "chat");
     $("composerWrap").classList.toggle("hidden", name !== "chat");
-    if (name !== "chat") $("topbarTitle").textContent = name === "form" ? "Nueva dinámica" : "MaruEmergencia";
+    if (name !== "chat") $("topbarTitle").textContent = name === "form" ? "Nueva dinámica" : "MariaEmergencias";
   }
 
   // ---------------------------------------------------------------
@@ -523,7 +523,7 @@
     const s = API.getSettings();
     const cfg = window.MAMIU_CONFIG;
     document.querySelectorAll('input[name="connMode"]').forEach((r) => (r.checked = r.value === s.mode));
-    $("defaultModeDesc").textContent = `Servidor de MaruEmergencia · ${cfg.MODEL_LABEL || cfg.MODEL}`;
+    $("defaultModeDesc").textContent = `Servidor de MariaEmergencias · ${cfg.MODEL_LABEL || cfg.MODEL}`;
     $("apiKeyInput").value = s.apiKey || "";
     $("workerUrlInput").value = s.workerUrl || "";
     setKeyVisible(false);
@@ -605,7 +605,7 @@
     const el = $("connStatus");
     if (s.mode === "key") el.textContent = "Usando tu API key personal (para pruebas).";
     else if (s.mode === "worker") el.textContent = "Usando tu propio Worker (para pruebas).";
-    else el.textContent = "Usando el servidor de MaruEmergencia.";
+    else el.textContent = "Usando el servidor de MariaEmergencias.";
   }
 
   // ---------------------------------------------------------------

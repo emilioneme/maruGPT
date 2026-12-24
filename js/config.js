@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Configuración
+//  MariaEmergencias — Configuración
 // ===================================================================
 //  Aquí van las cosas que quizá quieras cambiar sin tocar el resto.
 // ===================================================================
@@ -22,5 +22,5 @@ window.MAMIU_CONFIG = {
   TEMPERATURE: 0.9,
 
   // Nombre que aparece en OpenRouter cuando se usa una key directa.
-  APP_NAME: "MaruEmergencia",
+  APP_NAME: "MariaEmergencias",
 };

@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Nieve cayendo en el fondo
+//  MariaEmergencias — Nieve cayendo en el fondo
 // ===================================================================
 //  Se activa con los temas que tengan `snow: "r, g, b"` (el color de
 //  los copos) en js/themes.js.

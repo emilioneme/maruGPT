@@ -1,11 +1,11 @@
 // ===================================================================
-//  MaruEmergencia — Conexión con el LLM (vía Worker o key personal)
+//  MariaEmergencias — Conexión con el LLM (vía Worker o key personal)
 // ===================================================================
 (function () {
   const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 
   // Configuración guardada en este navegador:
-  //   mode: "default" (Worker de MaruEmergencia) | "worker" (Worker propio) | "key" (API key propia)
+  //   mode: "default" (Worker de MariaEmergencias) | "worker" (Worker propio) | "key" (API key propia)
   function getSettings() {
     let s = {};
     try { s = JSON.parse(localStorage.getItem("mamiu.settings") || "{}") || {}; } catch {}
@@ -36,7 +36,7 @@
       if (!s.workerUrl || !/^https?:\/\//i.test(s.workerUrl.trim())) return null;
       return { url: s.workerUrl.trim().replace(/\/+$/, ""), model: custom || cfg.MODEL, headers: {} };
     }
-    // 1) Predeterminada: Worker de MaruEmergencia con el modelo por defecto
+    // 1) Predeterminada: Worker de MariaEmergencias con el modelo por defecto
     if (cfg.WORKER_URL) {
       return { url: cfg.WORKER_URL.replace(/\/+$/, ""), model: cfg.MODEL, headers: {} };
     }

@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Temas de colores
+//  MariaEmergencias — Temas de colores
 // ===================================================================
 //  Cada tema define su paleta de colores (variables CSS).
 //  `snow` (opcional) es el color de la nieve que cae en el fondo.

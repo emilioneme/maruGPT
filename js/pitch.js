@@ -1,5 +1,5 @@
 // ===================================================================
-//  MaruEmergencia — Shark Tank Pitch (modo presentación)
+//  MariaEmergencias — Shark Tank Pitch (modo presentación)
 // ===================================================================
 //  Cada diapositiva es una función que regresa HTML.
 //  Los elementos con class="a" aparecen animados (usa style="--d:N"
@@ -23,7 +23,7 @@
   // Ejemplo del chat de hoy (se usa en "¡Listo!" y en "¿Por qué esta inversión?")
   const chatMock = (d) => `
         <div class="chat-mock a" style="--d:${d}">
-          <div class="cm-head"><span class="logo-img"></span> MaruEmergencia</div>
+          <div class="cm-head"><span class="logo-img"></span> MariaEmergencias</div>
           <p><b>¡Tranquilo, aquí está tu plan para el domingo!</b></p>
           <ul>
             <li>Dinámica lista para todas las edades</li>
@@ -39,7 +39,7 @@
       <div class="ps ps-center">
         <h1 class="giant a">¡Hola, Sharks!</h1>
         <p class="giant-sub a" style="--d:6">Les presento</p>
-        <h1 class="giant a" style="--d:9"><span class="pg">¡MaruEmergencia!</span></h1>
+        <h1 class="giant a" style="--d:9"><span class="pg">¡MariaEmergencias!</span></h1>
       </div>`,
 
     // 2. ¿Quién es Maru? (las fotos aparecen una por una)
@@ -56,8 +56,8 @@
     () => `
       <div class="ps ps-center">
         <div class="mega pero a">Pero…</div>
-        <p class="mas"><span class="a" style="--d:13">lo</span> ${[0, 1, 2, 3, 4].map((i) => `<b class="a" style="--d:${16 + i * 5}; font-size:${34 + i * 9}px">más</b>`).join(" ")} <span class="a" style="--d:42">importante</span></p>
-        <h2 class="punch a" style="--d:58">Es que sin ella <span class="pg">no hay dinámicas familiares.</span></h2>
+        <p class="mas a" style="--d:15">lo más importante de todo es que es nuestra</p>
+        <h2 class="punch a" style="--d:32"><span class="pg">NUMBER 1 PLANNER</span></h2>
       </div>`,
 
     // 4. El problema
@@ -65,14 +65,13 @@
       <div class="ps">
         <div class="tag a">EL PROBLEMA</div>
         <h2 class="long a" style="--d:1">¿Se han preguntado qué pasaría si no tuviéramos a Maru?</h2>
-        <p class="lead a" style="--d:2">¿Qué pasa si nuestra Number 1 Planner…</p>
         <div class="problems">
-          ${["…se enferma?", "…está cansada?", "…está ocupada con sus otras 100 obligaciones?"]
+          ${["¿Se enfermó?", "¿Está de vacaciones en Japón?", "¿Poncho, Omar, Tufic, Susana o Andre no están alcanzando sus KPIs?"]
             .map((t, i) => `<div class="card a" style="--d:${i * 4 + 3}"><b>${t}</b></div>`).join("")}
           <div class="card common a" style="--d:20">
             <img src="assets/pitch/cruda.jpg" alt="" />
-            <small>El caso más común:</small>
-            <b>¡está crudísima!</b>
+            <small>o…</small>
+            <b>¿ESTÁ CRUDÍSIMA?</b>
           </div>
         </div>
       </div>`,
@@ -81,7 +80,7 @@
     () => `
       <div class="ps ps-center">
         <p class="ask-small a">Les presento…</p>
-        <h1 class="reveal-title a" style="--d:3"><span class="pg">MaruEmergencia</span></h1>
+        <h1 class="reveal-title a" style="--d:3"><span class="pg">MariaEmergencias</span></h1>
         <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Maru…</p>
         <p class="reveal-sub a" style="--d:16"><b>o Maru está muy cruda para planear la dinámica.</b></p>
         <img class="party a" style="--d:22" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
@@ -108,11 +107,10 @@
     // 7. El link
     () => `
       <div class="ps ps-center">
-        <p class="lead a">Pero recuerdan que tienen <b class="pg">MaruEmergencia</b></p>
-        <h2 class="a" style="--d:1">Entonces escanean este código:</h2>
-        <img class="qr a" style="--d:3" src="assets/pitch/qr.svg" alt="Código QR de ${LINK_TEXT}" />
-        <a class="qr-link a" style="--d:6" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
-        <p class="sub a" style="--d:8">(o abran el link que acabo de mandar al chat)</p>
+        <p class="ask-small a">Pero recuerdan que tienen a</p>
+        <h1 class="reveal-title a" style="--d:3"><span class="pg">MARIA EMERGENCIAS</span></h1>
+        <div class="slide-logo logo-img a" style="--d:8"></div>
+        <a class="qr-link a" style="--d:12" href="${LINK}" target="_blank" rel="noopener">${LINK_TEXT}</a>
       </div>`,
 
     // 8. Las preguntas
@@ -133,7 +131,7 @@
         <h2 class="a" style="--d:1">Le meten una nota extra</h2>
         <div class="note-card a" style="--d:2">
           <div class="note-label">Notas específicas</div>
-          <div class="note-text">MARU EMERGENCIA, SE ME OLVIDÓ POR COMPLETO Y ES EN TRES DÍAS. POR FAVOR HAZME UNA DINÁMICA QUE PUEDA ORGANIZAR DE AQUÍ AL DOMINGO.<i class="caret"></i></div>
+          <div class="note-text">MARIA EMERGENCIAS, SE ME OLVIDÓ POR COMPLETO Y ES EN TRES DÍAS. POR FAVOR HAZME UNA DINÁMICA QUE PUEDA ORGANIZAR DE AQUÍ AL DOMINGO.<i class="caret"></i></div>
         </div>
         <div class="note-btn a" style="--d:4">Crear dinámica</div>
       </div>`,
@@ -143,15 +141,15 @@
       <div class="ps ps-split">
         <div class="split-text">
           <div class="mega small a"><span class="pg">¡LISTO!</span></div>
-          <p class="lead a" style="--d:1"><b>MaruEmergencia</b> les soluciona el problema, y de ahora en adelante <b>no se tienen que volver a preocupar.</b></p>
+          <p class="lead a" style="--d:1"><b>MariaEmergencias</b> les soluciona el problema, y de ahora en adelante <b>no se tienen que volver a preocupar.</b></p>
         </div>
         ${chatMock(2)}
       </div>`,
 
-    // 11. MaruEmergencia otra vez
+    // 11. MariaEmergencias otra vez
     () => `
       <div class="ps ps-center">
-        <h1 class="reveal-title a"><span class="pg">MaruEmergencia</span></h1>
+        <h1 class="reveal-title a"><span class="pg">MariaEmergencias</span></h1>
         <p class="reveal-sub a" style="--d:5">Para cuando les hace falta una Maru…</p>
         <p class="reveal-sub a" style="--d:12"><b>o Maru está muy cruda.</b></p>
         <img class="party a" style="--d:18" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
@@ -162,7 +160,7 @@
       <div class="ps ps-center">
         <p class="ask-small a">Hoy vengo por una pequeña inversión de</p>
         <div class="mega cien a" style="--d:6"><span class="pg">100 millones</span></div>
-        <p class="lead a" style="--d:12">por el <b class="pct pg">10%</b> de <b>MaruEmergencia</b>.</p>
+        <p class="lead a" style="--d:12">por el <b class="pct pg">10%</b> de <b>MariaEmergencias</b>.</p>
       </div>`,
 
     // 13. ¿Por qué esta inversión?
@@ -174,15 +172,15 @@
           ${chatMock(3)}
           <div class="future-arrow a" style="--d:8">→</div>
           <div class="wa a" style="--d:11">
-            <div class="wa-head"><span class="wa-group">F</span><p><b>Familia</b><small>Mamá, Papá, Tía, Primos, MaruEmergencia</small></p></div>
+            <div class="wa-head"><span class="wa-group">F</span><p><b>Familia</b><small>Mamá, Papá, Tía, Primos, MariaEmergencias</small></p></div>
             <div class="wa-body">
-              <div class="wa-msg a" style="--d:16"><b>MaruEmergencia</b>Familia, faltan 3 personas por llenar su wishlist de Secret Santa.<time>10:02</time></div>
+              <div class="wa-msg a" style="--d:16"><b>MariaEmergencias</b>Familia, faltan 3 personas por llenar su wishlist de Secret Santa.<time>10:02</time></div>
               <div class="wa-msg out a" style="--d:23">Ya voy, ya voy<time>10:04</time></div>
-              <div class="wa-msg a" style="--d:30"><b>MaruEmergencia</b>También les preparé la dinámica de Navidad. ¿Se las cuento?<time>10:05</time></div>
+              <div class="wa-msg a" style="--d:30"><b>MariaEmergencias</b>También les preparé la dinámica de Navidad. ¿Se las cuento?<time>10:05</time></div>
             </div>
           </div>
         </div>
-        <p class="future-note a" style="--d:38">Con su dinero, el día de mañana <b>ni siquiera le tendremos que escribir</b> a MaruEmergencia: simplemente estará en nuestros chats, trabajando constantemente.</p>
+        <p class="future-note a" style="--d:38">Con su dinero, el día de mañana <b>ni siquiera le tendremos que escribir</b> a MariaEmergencias: simplemente estará en nuestros chats, trabajando constantemente.</p>
       </div>`,
 
     // 14. Cierre
@@ -190,8 +188,8 @@
       <div class="ps ps-center">
         <h1 class="giant a">¿Qué dicen, Sharks?</h1>
         <h2 class="big a" style="--d:8"><span class="pg">¿Se unen?</span></h2>
-        <button class="pitch-cta a" style="--d:12" data-action="try">Probar MaruEmergencia</button>
-        <img class="qr small a" style="--d:16" src="assets/pitch/qr.svg" alt="Código QR de ${LINK_TEXT}" />
+        <button class="pitch-cta a" style="--d:12" data-action="try">Probar MariaEmergencias</button>
+        <img class="qr a" style="--d:16" src="assets/pitch/qr.svg" alt="Código QR de ${LINK_TEXT}" />
       </div>`,
   ];
 
