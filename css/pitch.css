@@ -193,6 +193,7 @@
 /* Portada y cierre */
 .giant { white-space: nowrap; font-family: var(--font-display); font-size: 132px; line-height: 1.05; margin: 0; font-weight: 700; letter-spacing: -2px; }
 .giant-sub { font-size: 48px; color: var(--text-muted); margin: 26px 0 6px; }
+.giant-sub.entra { margin: 0 0 12px; }
 .giant + .big { margin-top: 20px; }
 
 /* Quién es Mamiu */
@@ -275,10 +276,14 @@
 
 /* Link */
 .qr { width: 240px; height: 240px; margin-top: 26px; border-radius: 14px; border: 1px solid var(--border); }
-.slide-logo { width: 280px; height: 280px; margin: 14px 0 18px; border-radius: 28px; box-shadow: var(--shadow); }
+.slide-logo { background-size: 118% auto; width: 290px; height: 290px; margin: 14px 0 18px; border-radius: 28px; box-shadow: var(--shadow); }
 .ps-remember { padding: 36px 72px; }
 .ps-remember .lead { max-width: none; }
 .ps-remember .ask-small { margin-top: 24px; }
+.ps-intro { padding: 26px 60px; }
+.slide-logo { flex-shrink: 0; }
+.slide-logo.cover { width: 250px; height: 250px; background-size: 150% auto; margin: 22px 0 0; }
+.slide-logo.big { width: 360px; height: 360px; margin: 0 0 10px; }
 .qr-link { font-size: 26px; font-weight: 600; color: var(--text-muted); }
 
 /* Preguntas */

@@ -36,10 +36,11 @@
   const SLIDES = [
     // 1. Portada
     () => `
-      <div class="ps ps-center">
+      <div class="ps ps-center ps-intro">
         <h1 class="giant a">¡Hola, Sharks!</h1>
         <p class="giant-sub a" style="--d:6">Les presento</p>
         <h1 class="giant a" style="--d:9"><span class="pg">¡MariaEmergencias!</span></h1>
+        <div class="slide-logo cover logo-img a" style="--d:13"></div>
       </div>`,
 
     // 2. ¿Quién es Mamiu? (las fotos aparecen una por una)
@@ -78,10 +79,11 @@
 
     // 5. Entra: MariaEmergencias
     () => `
-      <div class="ps ps-center">
-        <p class="giant-sub a">Entra:</p>
-        <h1 class="reveal-title a" style="--d:3"><span class="pg">MariaEmergencias</span></h1>
-        <p class="reveal-sub a" style="--d:12"><b>Ya nunca más se van a tener que preocupar en su vida.</b></p>
+      <div class="ps ps-center ps-intro">
+        <p class="giant-sub entra a">Entra:</p>
+        <div class="slide-logo big logo-img a" style="--d:3"></div>
+        <h1 class="reveal-title a" style="--d:10"><span class="pg">MariaEmergencias</span></h1>
+        <p class="reveal-sub a" style="--d:16"><b>Ya nunca más se van a tener que preocupar en su vida.</b></p>
       </div>`,
 
     // 6. Escenario
