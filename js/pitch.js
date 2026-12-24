@@ -11,7 +11,7 @@
   const LINK = "https://www.emilioneme.com/maruGPT/";
   const LINK_TEXT = "www.emilioneme.com/maruGPT/";
 
-  // Fotos de "¿Quién es Maru?": [archivo en assets/pitch, título, encuadre]
+  // Fotos de "¿Quién es Mamiu?": [archivo en assets/pitch, título, encuadre]
   const ROLES = [
     ["mama", "Mamá", "50% 20%"],
     ["esposa", "Esposa", "100% 30%"],
@@ -42,11 +42,11 @@
         <h1 class="giant a" style="--d:9"><span class="pg">¡MariaEmergencias!</span></h1>
       </div>`,
 
-    // 2. ¿Quién es Maru? (las fotos aparecen una por una)
+    // 2. ¿Quién es Mamiu? (las fotos aparecen una por una)
     () => `
       <div class="ps ps-who">
         <div class="tag a">PRIMERO QUE NADA…</div>
-        <h2 class="a" style="--d:1">¿Quién es Maru?</h2>
+        <h2 class="a" style="--d:1">¿Quién es Mamiu?</h2>
         <div class="who">
           ${ROLES.map(([img, t, pos], i) => `<figure class="a" style="--d:${8 + i * 8}"><img src="assets/pitch/${img}.jpg" alt="" style="object-position:${pos}" /><figcaption>${t}</figcaption></figure>`).join("")}
         </div>
@@ -64,7 +64,7 @@
     () => `
       <div class="ps">
         <div class="tag a">EL PROBLEMA</div>
-        <h2 class="long a" style="--d:1">¿Se han preguntado qué pasaría si no tuviéramos a Maru?</h2>
+        <h2 class="long a" style="--d:1">¿Se han preguntado qué pasaría si no tuviéramos a Mamiu?</h2>
         <div class="problems">
           ${["¿Se enfermó?", "¿Está de vacaciones en Japón?", "¿Poncho, Omar, Tufic, Susana o Andre no están alcanzando sus KPIs?"]
             .map((t, i) => `<div class="card a" style="--d:${i * 4 + 3}"><b>${t}</b></div>`).join("")}
@@ -81,9 +81,9 @@
       <div class="ps ps-center">
         <p class="ask-small a">Les presento…</p>
         <h1 class="reveal-title a" style="--d:3"><span class="pg">MariaEmergencias</span></h1>
-        <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Maru…</p>
-        <p class="reveal-sub a" style="--d:16"><b>o Maru está muy cruda para planear la dinámica.</b></p>
-        <img class="party a" style="--d:22" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
+        <p class="reveal-sub a" style="--d:8">Para cuando hace falta una Mamiu…</p>
+        <p class="reveal-sub a" style="--d:16"><b>o Mamiu está muy cruda para planear la dinámica.</b></p>
+        <img class="party a" style="--d:22" src="assets/pitch/cruda.jpg" alt="Mamiu cruda" />
       </div>`,
 
     // 6. Escenario
@@ -150,9 +150,9 @@
     () => `
       <div class="ps ps-center">
         <h1 class="reveal-title a"><span class="pg">MariaEmergencias</span></h1>
-        <p class="reveal-sub a" style="--d:5">Para cuando les hace falta una Maru…</p>
-        <p class="reveal-sub a" style="--d:12"><b>o Maru está muy cruda.</b></p>
-        <img class="party a" style="--d:18" src="assets/pitch/cruda.jpg" alt="Maru cruda" />
+        <p class="reveal-sub a" style="--d:5">Para cuando les hace falta una Mamiu…</p>
+        <p class="reveal-sub a" style="--d:12"><b>o Mamiu está muy cruda.</b></p>
+        <img class="party a" style="--d:18" src="assets/pitch/cruda.jpg" alt="Mamiu cruda" />
       </div>`,
 
     // 12. La inversión
